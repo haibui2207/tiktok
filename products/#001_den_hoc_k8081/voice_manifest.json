@@ -1,0 +1,50 @@
+[
+  {
+    "dialogue_id": "D01",
+    "scene": "Scene 1",
+    "clip": "clips/1.mp4",
+    "time_window": "0-8s",
+    "mode": "voiceover_broll",
+    "timing_offset_sec": 0.3,
+    "profile_id": "Zephyr",
+    "profile_name": "Zephyr",
+    "engine": "omnivoice",
+    "language": "Vietnamese",
+    "accent": "Southern Vietnamese",
+    "speed": 1.0,
+    "output_wav": "products/#001_den_hoc_k8081/voice/D01_scene1.wav",
+    "text": "Góc học nhỏ mà thiếu sáng là dễ mỏi mắt, mình mới thử chiếc đèn bàn gọn này."
+  },
+  {
+    "dialogue_id": "D02",
+    "scene": "Scene 2",
+    "clip": "clips/2.mp4",
+    "time_window": "8-16s",
+    "mode": "voiceover_broll",
+    "timing_offset_sec": 0.3,
+    "profile_id": "Zephyr",
+    "profile_name": "Zephyr",
+    "engine": "omnivoice",
+    "language": "Vietnamese",
+    "accent": "Southern Vietnamese",
+    "speed": 1.0,
+    "output_wav": "products/#001_den_hoc_k8081/voice/D02_scene2.wav",
+    "text": "Chạm nhẹ cảm ứng là đổi ba màu sáng, mình hay chọn màu trung tính cho dịu."
+  },
+  {
+    "dialogue_id": "D03",
+    "scene": "Scene 3",
+    "clip": "clips/3.mp4",
+    "time_window": "16-24s",
+    "mode": "voiceover_broll",
+    "timing_offset_sec": 0.3,
+    "profile_id": "Zephyr",
+    "profile_name": "Zephyr",
+    "engine": "omnivoice",
+    "language": "Vietnamese",
+    "accent": "Southern Vietnamese",
+    "speed": 1.0,
+    "output_wav": "products/#001_den_hoc_k8081/voice/D03_scene3.wav",
+    "text": "Có bản cắm điện và bản pin sạc, bạn nhớ dùng củ sạc thường cho bền hơn nha."
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "product_id": "1736301050880099582",
+  "project": "#004_tai_nghe_x15_anc",
+  "color_featured": "Khaki",
+  "voice_engine": "text_to_speech:generate_speech",
+  "voice": "Zephyr",
+  "language_code": "vi-VN",
+  "accent": "Southern Vietnamese (giọng miền Nam), calm warm everyday tone",
+  "audio_file": "voice/x15_fast16s_zephyr.wav",
+  "duration_seconds": 15.70,
+  "word_count": 65,
+  "target_video_body_seconds": 15.85,
+  "cover_seconds": 0.45,
+  "expected_final_seconds": 16.30,
+  "script": "Tai nghe chống ồn chủ động mà thiết kế cửa sổ vát chéo nhìn lạ mắt ghê nè! Em X15 này chân ngắn gọn nhẹ, âm thanh nổi bass chắc, kháng nước đi mưa nhẹ hay tập luyện đều tiện. Sạc nhanh mười phút nghe tầm một giờ, tổng pin tới mười tám giờ, đủ bốn màu. Bấm giỏ hàng xem thử nha!",
+  "silence_map_s": [
+    {"start": 3.56, "end": 4.10, "dur": 0.54},
+    {"start": 5.04, "end": 5.29, "dur": 0.26},
+    {"start": 7.85, "end": 8.16, "dur": 0.31},
+    {"start": 10.33, "end": 10.59, "dur": 0.26},
+    {"start": 11.25, "end": 11.46, "dur": 0.21},
+    {"start": 12.15, "end": 12.46, "dur": 0.31},
+    {"start": 13.57, "end": 13.86, "dur": 0.29}
+  ],
+  "verified_specs_source": {
+    "anc": true,
+    "water_resistance": "IPX5",
+    "earbud_playtime": "3–4 giờ",
+    "game_talk_time": "2–3 giờ",
+    "total_playtime_with_case": "18 giờ nghe / 12 giờ đàm thoại",
+    "fast_charge": "10 phút ~ 1 giờ",
+    "earbud_battery": "30mAh",
+    "case_battery": "200mAh (sạc thêm 2 lần)",
+    "charging_port": "USB-C",
+    "colors": ["Đen", "Khaki", "Đỏ đô", "Trắng"],
+    "gifts": ["Nhãn dán hoạt hình x1", "Bao tay chơi game x1"]
+  }
+}

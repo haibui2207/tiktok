@@ -1,0 +1,51 @@
+{
+  "product_id": "1739072295728809475",
+  "project": "#006_coudash_b37",
+  "color_featured": "Xanh lam",
+  "mode": "voiceover_broll",
+  "voice_engine": "text_to_speech:generate_speech",
+  "profile_id": "Zephyr",
+  "voice": "Zephyr",
+  "language_code": "vi-VN",
+  "accent": "Southern Vietnamese (giọng miền Nam), calm warm everyday tone",
+  "audio_file": "voice/b37_fast16s_zephyr.wav",
+  "word_count": 67,
+  "target_video_body_seconds": 15.85,
+  "cover_seconds": 0.45,
+  "expected_final_seconds": 16.30,
+  "script": "Em tai nghe không dây COUDASH B37 màu xanh lam nhạt này nhìn cưng xỉu luôn nè! Dáng bán nhét tai chân ngắn gọn nhẹ, đeo lâu vẫn thấy êm tai, lấy ra khỏi hộp là tự kết nối nhanh. Âm thanh nổi bass chắc, có điều khiển cảm ứng chạm nhẹ ngay trên thân tai, đủ bốn màu xinh xắn. Bấm giỏ hàng xem thử nha!",
+  "scenes": [
+    {
+      "dialogue_id": "D01",
+      "scene": 1,
+      "time_window": "0.0s–8.0s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D01_scene1.wav",
+      "text": "Em tai nghe không dây COUDASH B37 màu xanh lam nhạt này nhìn cưng xỉu luôn nè! Dáng bán nhét tai chân ngắn gọn nhẹ, đeo lâu vẫn thấy êm tai, lấy ra khỏi hộp là tự kết nối nhanh."
+    },
+    {
+      "dialogue_id": "D02",
+      "scene": 2,
+      "time_window": "8.0s–15.85s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D02_scene2.wav",
+      "text": "Âm thanh nổi bass chắc, có điều khiển cảm ứng chạm nhẹ ngay trên thân tai, đủ bốn màu xinh xắn. Bấm giỏ hàng xem thử nha!"
+    }
+  ],
+  "verified_specs_source": {
+    "brand": "COUDASH",
+    "model": "B37",
+    "style": "Tai nghe true wireless bán nhét tai (half-in-ear), chân ngắn, hộp sạc vuông bo góc đèn LED xanh lá dọc",
+    "bluetooth": "6.0 (theo infographic sản phẩm)",
+    "colors": ["Xanh lam", "Beige", "Màu đen", "Xám"],
+    "controls": "Cảm ứng trên thân tai (1 lần phát/dừng/nghe, giữ 1s từ chối, 2 lần chuyển bài, 3 lần chỉnh âm lượng)",
+    "rating": "4.4 (515 đánh giá, 9.3K đã bán)",
+    "review_caveat": "Không dùng củ sạc nhanh khi sạc hộp sạc; trước khi kết nối điện thoại có thể nhấn 2 hoặc 4 lần để đổi ngôn ngữ nhắc giữa tiếng Trung và tiếng Anh."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "product_slug": "gimbal_c12_plus",
+  "mode": "voiceover_broll",
+  "profile_id": "Zephyr",
+  "accent": "Southern Vietnamese",
+  "engine": "omnivoice",
+  "language": "Vietnamese",
+  "speed": 1.0,
+  "target_body_seconds": 15.85,
+  "audio_file": "voice/c12plus_fast16s_zephyr.wav",
+  "script": "Đi chơi hay đi dã ngoại một mình mà vẫn muốn có hình đẹp thì em tripod bốn chân C12 Plus này tiện lắm nha, kéo cao tới một mét tám lại tự xoay theo người. Chân đế bốn chấu đứng khá vững, gấp gọn bỏ túi xách nhẹ tênh, lại kèm sẵn remote Bluetooth bấm chụp từ xa rất tiện. Mọi người bấm giỏ hàng chọn đúng bản nha!",
+  "lines": [
+    {
+      "dialogue_id": "D01",
+      "scene": 1,
+      "time_window": "0.0s-7.85s",
+      "word_count": 35,
+      "text": "Đi chơi hay đi dã ngoại một mình mà vẫn muốn có hình đẹp thì em tripod bốn chân C12 Plus này tiện lắm nha, kéo cao tới một mét tám lại tự xoay theo người."
+    },
+    {
+      "dialogue_id": "D02",
+      "scene": 2,
+      "time_window": "7.85s-15.85s",
+      "word_count": 33,
+      "text": "Chân đế bốn chấu đứng khá vững, gấp gọn bỏ túi xách nhẹ tênh, lại kèm sẵn remote Bluetooth bấm chụp từ xa rất tiện. Mọi người bấm giỏ hàng chọn đúng bản nha!"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "product_id": "1733614186016573042",
+  "project": "#008_may_tia_long_mui_qingyu",
+  "color_featured": "Màn hình hiển thị màu cam",
+  "mode": "voiceover_broll",
+  "voice_engine": "voicestudio_local",
+  "profile_id": "Zephyr",
+  "voice": "Zephyr",
+  "language_code": "vi-VN",
+  "accent": "Southern Vietnamese (giọng miền Nam), calm warm everyday tone",
+  "audio_file": "voice/qingyu_fast16s_zephyr.wav",
+  "word_count": 67,
+  "target_video_body_seconds": 15.85,
+  "cover_seconds": 0.45,
+  "expected_final_seconds": 16.30,
+  "script": "Mấy anh thích gọn gàng thì bỏ túi em máy tỉa lông mũi màn hình số này tiện lắm nè! Thiết kế vỏ trong suốt nhìn lạ mắt, nhỏ bằng lòng bàn tay nên mang đi làm hay du lịch đều gọn. Đầu cắt xoay tròn bọc lưới an toàn giúp tỉa êm nhẹ nhàng, pin sạc lại tiện lợi không tốn công thay pin. Bấm giỏ hàng chọn màu nha!",
+  "scenes": [
+    {
+      "dialogue_id": "D01",
+      "scene": 1,
+      "time_window": "0.0s–8.0s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D01_scene1.wav",
+      "text": "Mấy anh thích gọn gàng thì bỏ túi em máy tỉa lông mũi màn hình số này tiện lắm nè! Thiết kế vỏ trong suốt nhìn lạ mắt, nhỏ bằng lòng bàn tay nên mang đi làm hay du lịch đều gọn."
+    },
+    {
+      "dialogue_id": "D02",
+      "scene": 2,
+      "time_window": "8.0s–15.85s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D02_scene2.wav",
+      "text": "Đầu cắt xoay tròn bọc lưới an toàn giúp tỉa êm nhẹ nhàng, pin sạc lại tiện lợi không tốn công thay pin. Bấm giỏ hàng chọn màu nha!"
+    }
+  ],
+  "verified_specs_source": {
+    "shop": "QING YU",
+    "style": "Máy tỉa lông mũi mini vỏ trong suốt, màn hình LED báo pin kỹ thuật số, lộ chip PCB mặt trước, nắp đậy bán trong suốt",
+    "variants": [
+      "Màu đen với màn hình hiển thị",
+      "Màn hình hiển thị màu cam",
+      "Màu xanh biển có màn hình hiển thị",
+      "Cấu hình cơ bản [Không có màn hình hiển thị]",
+      "Phiên bản cũ [Phiên bản tháo rời pin]"
+    ],
+    "rating": "4.5 (6.8K / 6830 đánh giá, 113.4K đã bán)",
+    "review_caveat": "Phân loại có 2 nhóm khác nhau: bản sạc lại có màn hình LED và bản cũ tháo rời pin / cơ bản không màn hình — nên chọn kỹ đúng phân loại khi đặt."
+  }
+}

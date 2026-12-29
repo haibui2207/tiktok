@@ -1,0 +1,31 @@
+# OS / macOS
+.DS_Store
+**/.DS_Store
+
+# Raw reference videos
+raw/
+
+# Large generated / rendered media assets
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.webp
+*.jpg
+*.jpeg
+*.png
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary render / QA artifacts
+_cover.mp4
+_body.mp4
+_concat.txt
+_kt_overlay.png
+*.raw.wav

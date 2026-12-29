@@ -1,0 +1,54 @@
+{
+  "product_id": "1739112493792920741",
+  "project": "#007_loa_karaoke_m4_pro",
+  "color_featured": "Đen",
+  "mode": "voiceover_broll",
+  "voice_engine": "voicestudio_local",
+  "profile_id": "Zephyr",
+  "voice": "Zephyr",
+  "language_code": "vi-VN",
+  "accent": "Southern Vietnamese (giọng miền Nam), calm warm everyday tone",
+  "audio_file": "voice/m4pro_fast16s_zephyr.wav",
+  "word_count": 68,
+  "target_video_body_seconds": 15.85,
+  "cover_seconds": 0.45,
+  "expected_final_seconds": 16.30,
+  "script": "Cuối tuần muốn tụ họp hát hò gọn nhẹ thì em loa karaoke M4 Pro này tiện ghê nè! Dáng hộp da đen cổ điển sang xịn, kèm sẵn hai micro không dây hát song ca vui hết nấc. Trên đỉnh có núm chỉnh bass treble riêng với hiệu ứng đổi giọng vui nhộn, hỗ trợ Bluetooth năm chấm không, USB, thẻ nhớ lẫn AUX. Bấm giỏ hàng xem thử nha!",
+  "scenes": [
+    {
+      "dialogue_id": "D01",
+      "scene": 1,
+      "time_window": "0.0s–8.0s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D01_scene1.wav",
+      "text": "Cuối tuần muốn tụ họp hát hò gọn nhẹ thì em loa karaoke M4 Pro này tiện ghê nè! Dáng hộp da đen cổ điển sang xịn, kèm sẵn hai micro không dây hát song ca vui hết nấc."
+    },
+    {
+      "dialogue_id": "D02",
+      "scene": 2,
+      "time_window": "8.0s–15.85s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D02_scene2.wav",
+      "text": "Trên đỉnh có núm chỉnh bass treble riêng với hiệu ứng đổi giọng vui nhộn, hỗ trợ Bluetooth năm chấm không, USB, thẻ nhớ lẫn AUX. Bấm giỏ hàng xem thử nha!"
+    }
+  ],
+  "verified_specs_source": {
+    "model": "M4 Pro",
+    "power": "40W",
+    "bluetooth": "5.0",
+    "battery_listing": "3–5 giờ liên tục (lưu ý: mô tả chữ ghi 3–5 giờ, banner ảnh ghi 20+ giờ nên không nêu con số cứng trong thoại)",
+    "charging": "Type-C",
+    "inputs": ["Bluetooth 5.0", "USB", "TF Card", "AUX 3.5mm"],
+    "accessories": "2 micro không dây màu xám gunmetal, 2 ngàm kẹp micro, cáp sạc USB/AUX",
+    "controls": "3 núm xoay màu đen trên đỉnh (VOLUME, BASS, TREBLE), nút Bluetooth, thanh LED báo pin",
+    "effects": "Đổi giọng Nam - Nữ - Trẻ em, chỉnh Echo / Reverb / Effect",
+    "rating": "5.0 (219 đánh giá, 560.2K đã bán)",
+    "review_caveat": "Khách khen loa tiếng to, âm vang, bass chắc ở tầm giá phổ thông nhưng không sâu như loa đắt tiền; độ thu âm của micro ở mức khá ổn cho nhu cầu giải trí gia đình."
+  }
+}

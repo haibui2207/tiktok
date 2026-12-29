@@ -1,0 +1,33 @@
+{
+  "product_id": "1733435306080110201",
+  "project": "#003_tai_nghe_goojodoq",
+  "voice_engine": "text_to_speech:generate_speech",
+  "voice": "Zephyr",
+  "language_code": "vi-VN",
+  "accent": "Southern Vietnamese (giọng miền Nam), calm warm everyday tone",
+  "audio_file": "voice/goojodoq_fast16s_zephyr.wav",
+  "duration_seconds": 14.61,
+  "word_count": 61,
+  "target_video_body_seconds": 15.85,
+  "cover_seconds": 0.45,
+  "expected_final_seconds": 16.30,
+  "script": "Tai nghe không dây nhỏ gọn mà pin dùng tới mười bốn giờ nè! Em Goojodoq này nhẹ tai, chạm cảm ứng ngay thân là dừng nhạc, chuyển bài hay nghe máy khỏi cần móc điện thoại. Âm thanh trong trẻo rõ lời, hộp sạc bo tròn bỏ túi siêu gọn, đủ bốn màu xinh. Bấm giỏ hàng xem thử nha!",
+  "silence_map_s": [
+    {"start": 1.26, "end": 1.52, "dur": 0.26},
+    {"start": 2.94, "end": 3.39, "dur": 0.45},
+    {"start": 6.49, "end": 6.71, "dur": 0.22},
+    {"start": 8.62, "end": 9.01, "dur": 0.40},
+    {"start": 10.36, "end": 10.61, "dur": 0.24},
+    {"start": 12.30, "end": 12.54, "dur": 0.23},
+    {"start": 13.28, "end": 13.54, "dur": 0.27}
+  ],
+  "verified_specs_source": {
+    "earbud_playtime": "3.5H",
+    "case_charges": "3x",
+    "total_playtime": "14H",
+    "standby": ">100H",
+    "charge_time": "1.5H",
+    "frequency_response": "20 Hz - 20 kHz",
+    "colors": ["Màu trắng", "Màu Hồng", "Màu Tím", "Màu Đen"]
+  }
+}

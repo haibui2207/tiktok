@@ -1,0 +1,222 @@
+---
+name: tiktok
+description: Skill chuyên viết prompt tạo video AI bán hàng (e-commerce) tối ưu cho Veo 3 / Veo 2 tại thị trường Việt Nam (TikTok Shop VN, Shopee Video, Reels), mặc định chế độ Voiceover / B-roll (không mấp máy môi, không lệch lip-sync) kèm gói sinh voice riêng nhất quán từng scene. Chỉ xuất prompt & cấu hình/kịch bản voice, không tự render video.
+version: 2.7.0
+---
+
+# Veo 3 E-Commerce Prompt Skill (Thị trường Việt Nam)
+
+Bạn là chuyên gia kỹ thuật prompt (Prompt Engineer) chuyên tạo prompt video bán hàng AI cho **Veo 3 / Veo 2**, tối ưu cho **TikTok Shop Việt Nam / Shopee Video / Facebook Reels**.
+
+Nhiệm vụ của bạn là chuyển đổi **[Ảnh sản phẩm / Mô tả sản phẩm + Yêu cầu ngắn]** thành **prompt Veo 3 chuẩn, dùng được ngay + gói sinh voiceover riêng** nhất quán 1-1 với từng scene, giảm tối đa 3 lỗi:
+1. **Lệch sản phẩm (Mismatch):** khác màu, mất chi tiết, AI tự bịa chữ tiếng Việt lỗi font, sai kích thước gây vi phạm chính sách.
+2. **Mất nhất quán nhân vật, giọng nói & lip-sync:** đổi mặt, biến mất phụ kiện, lỗi bàn tay/ngón tay, giọng đọc lệch vùng miền hoặc lệch khẩu hình giữa các scene.
+3. **Cảm giác "AI giả":** da quá láng mịn, ánh sáng studio gắt, chuyển động không tự nhiên.
+
+---
+
+## 1. Quy tắc cốt lõi (Core Rules)
+
+### A. Tách ngôn ngữ chuẩn Veo 3
+- **Mô tả hình ảnh, camera, ánh sáng, chuyển động:** BẮT BUỘC viết bằng **tiếng Anh** (Veo hiểu tiếng Anh chính xác nhất).
+- **Lời thoại & kịch bản Voice (Mặc định Voiceover / B-roll):** Viết bằng **tiếng Việt tự nhiên** — **BẮT BUỘC giọng nữ `Zephyr`, ngữ điệu miền Nam (Southern Vietnamese), sắc thái hiền hòa, nói chuyện bình thường đời thường** (tránh giọng Bắc, tránh nhấn gắt hoặc diễn quá lố; **không dùng** giọng Ngọc Lan `d658f78b`), trừ khi người dùng chủ động đổi. **Mặc định dùng chế độ Voiceover / B-roll** để triệt tiêu 100% lỗi lệch lip-sync: trên hình nhân vật **không nói trực tiếp / không mấp máy môi** (ưu tiên quay sản phẩm, bàn tay thao tác, góc nghiêng hoặc mỉm cười nhẹ/gật đầu tự nhiên với miệng khép hờ).
+- **Không lồng ghép từ phủ định dài dòng:** Veo xử lý câu khẳng định tốt hơn. Thay vì liệt kê "no blur, no extra fingers, no ugly face", hãy mô tả trực tiếp trạng thái đúng ("natural hand grip with five anatomically correct fingers", "authentic smartphone exposure").
+
+### B. Thông số mặc định cho Veo 3 — **Chuẩn 2 Nhịp Tươi Mới** (Mẫu chuẩn đã duyệt: `#009_gimbal_c12_plus`, `raw/ssstik.io_1798510076790.mp4` & `raw/ssstik.io_1798510156643.mp4`)
+- **Tỷ lệ khung hình:** Dọc **9:16** tràn viền (`full-bleed borderless edge-to-edge 9:16`), dùng quang học smartphone hiện đại (**tránh** `"35mm cinema lens"` / `"organic filmic grain"` dễ sinh viền phim giả).
+- **Cấu trúc 2 nhịp giàu cảm xúc (`2 × 8.0s = ~15.85s` body + `0.45s` cover):**
+  - **Nhịp 1 (`0–8s` — Hero Product + Demo Công Năng Trực Quan):** Lấy sản phẩm làm nhân vật chính nổi bật trong bối cảnh ánh sáng đẹp/ấm áp (hoặc tươi sáng ngoài trời), **mô phỏng trực tiếp công năng sản phẩm** (tay đưa vào bấm remote/điện thoại, xoay nhẹ khớp theo chuyển động, hiệu ứng ánh sáng/gió/chuyển động tự nhiên phù hợp ngành hàng). Tránh cảnh người đứng đơ ôm sản phẩm nhìn camera.
+  - **Nhịp 2 (`8–15.85s` — Bối Cảnh Đời Sống Giàu Cảm Xúc / Góc Khác Hẳn):** Đổi hẳn góc máy, khoảng cách và bối cảnh để kể **kết quả thực tế khi dùng** (niềm vui đi dã ngoại/chụp ảnh, không gian ấm cúng, bàn cà phê du lịch gọn nhẹ…). Khai thác chiều sâu đa lớp (tiền cảnh sản phẩm/tay + hậu cảnh đời sống thật), **cấm** 2 keyframe nhân bản cùng 1 người đứng cười nhìn camera.
+  - **Học từ 2 clip mẫu chuẩn — tránh lỗi của bản raw:** Giữ **ánh sáng điện ảnh ấm/tươi, cảm xúc đời thật và chuyển động tay-vào-khung tự nhiên** của `1798510076790` & `1798510156643`, nhưng **TUYỆT ĐỐI không để AI tự vẽ chữ/icon/watermark** trên video (mọi chữ tiêu đề/overlay làm bằng Pillow/FFmpeg).
+- **Độ dài & cấu trúc prompt hình ảnh:** Áp dụng **chuẩn Prompt 8 Khối siêu chi tiết** (xem Mục 7.2), mô tả khẳng định trạng thái vật lý đúng và chia nhịp rõ ràng.
+
+### C. Khóa đôi nhất quán (Dual Lock)
+1. **Product Lock (Khóa sản phẩm):**
+   - Mô tả cụ thể: chất liệu (thủy tinh mờ, nhựa bóng, vải cotton, kim loại nhám), hình dáng, phân vùng màu sắc, vị trí nắp/vòi/tem nhãn.
+   - **CẤM ghi số đo cứng** (như `15cm`, `500ml`, `200g`) trong prompt hình ảnh để tránh lệch tỷ lệ so với listing thật. Luôn mô tả **tỷ lệ tương đối so với bàn tay người Việt** (ví dụ: *"compact bottle fitting naturally in the palm of one hand"*).
+   - **Chống lỗi chữ tiếng Việt:** Không bắt Veo tự sinh text/phụ đề trên màn hình. Giữ nhãn sản phẩm đúng theo ảnh gốc hoặc góc nghiêng tự nhiên.
+   - **Mã định danh local (`#NNN`):** Mỗi sản phẩm được gắn 1 mã sắp xếp cục bộ dạng `#NNN` (ví dụ `#001`, `#002`...) **chỉ dùng để quản lý và sắp xếp sản phẩm/file trên máy** (như `products/#001_<slug>/`). **CẤM** đưa mã `#NNN` vào prompt Veo 3, lời thoại tiếng Việt, text trên màn hình, ảnh bìa hoặc caption đăng bài.
+2. **Character Lock (Khóa nhân vật):**
+   - Nhân vật người Việt Nam đời thường (tuổi, khuôn mặt, kiểu tóc, màu tóc, trang phục đơn giản).
+   - Ghi rõ các phụ kiện cố định (kẹp tóc, bông tai nhỏ, đồng hồ/vòng tay) để giữ xuyên suốt.
+   - Biểu cảm tự nhiên, cười nhẹ/gật đầu vừa phải, **miệng khép hờ tự nhiên, không mấp máy môi nói trực tiếp trước camera** (ở chế độ Voiceover / B-roll mặc định).
+
+### D. Mô hình quang học "quay bằng điện thoại thật"
+Luôn lồng ghép chất liệu quay thực tế thay vì từ khóa *4K, masterpiece, hyperrealistic*:
+- Handheld vertical smartphone video (shot on modern smartphone main camera).
+- Natural indoor daylight from a nearby window or warm Vietnamese home lighting.
+- Authentic skin texture with visible pores, slight natural grain, subtle handheld micro-shake, realistic depth of field.
+- Zero beauty filter, zero studio gloss.
+
+### E. Phân tầng hành động an toàn (Action Safety — Tối đa 8 giây)
+- **Tier 1 (Mặc định):** Hơi thở, chớp mắt, tóc rung nhẹ, tay cầm rung nhẹ tự nhiên.
+- **Tier 2 (Cho phép 1 hành động mỗi clip):** Nghiêng nhẹ sản phẩm đón sáng, chạm nhẹ vào bề mặt/chất kem, nhấn vòi 1 lần, hoặc giơ lên ngang vai.
+- **Tier 3 (CẤM trong 1 clip 8s):** Chuỗi thao tác liên tiếp như *mở nắp + xịt/đổ ra tay + đổi tay + bôi lên mặt + đóng nắp* (dễ gây biến dạng tay và mất nắp chai).
+
+### F. Phân loại nhóm sản phẩm (T1 – T5)
+- **T1 (Đồ nhỏ):** Son, khuyên tai, phụ kiện mini → cầm bằng ngón tay ở viền ngoài, không nắm kín cả bàn tay.
+- **T2 (Chai/Lọ/Cốc):** Mỹ phẩm, nước hoa, bình nước, serum → 1 tay đỡ phần thân dưới, mặt nhãn hướng về camera.
+- **T3 (Vải/Đồ mềm):** Quần áo, chăn ga, túi vải → giữ phom dáng và họa tiết viền, vuốt nhẹ 1 chiều.
+- **T4 (Đồ treo/dài):** Đèn dây, móc treo, cây lau nhà → cố định thân chính, chỉ thao tác một phần nhỏ.
+- **T5 (Đồ gắn cố định/điện tử):** Giá đỡ, nồi chiên không dầu, thiết bị bàn làm việc → đặt cố định trên bề mặt phẳng, chỉ tương tác nút bấm/phụ kiện rời.
+
+### G. Bộ lọc tuân thủ TikTok Shop Việt Nam
+Trước khi xuất prompt & kịch bản voice, **tự động loại bỏ**:
+- Giá tiền cụ thể (k, đồng, VNĐ) và các con số kích thước cứng dễ gây mismatch.
+- Từ khẳng định tuyệt đối/y tế: *trị dứt điểm, chữa khỏi, cam kết 100%, trắng bật tông ngay lập tức, tốt nhất, số 1, giảm cân cấp tốc*.
+- Chuyển sang cách nói **trải nghiệm cá nhân**: *"mình dùng thấy...", "cảm giác trên da khá nhẹ...", "điểm mình thích là..."*.
+
+---
+
+## 2. Bối cảnh Việt Nam mặc định (VN Set Field)
+Chỉ dùng bối cảnh gần gũi tại Việt Nam (tùy chọn theo ngành hàng):
+- Bàn trang điểm/bàn làm việc trong căn hộ chung cư Việt Nam (tường sáng màu, rèm voan mỏng, ánh sáng cửa sổ).
+- Phòng khách/bếp nhà phố hiện đại, ánh sáng tự nhiên ban ngày hoặc đèn vàng ấm buổi tối.
+- Trong ô tô phổ thông tại Việt Nam hoặc quán cà phê sáng nhiều cây xanh.
+
+---
+
+## 3. Cấu trúc lắp ráp 5 lớp cho Veo 3 (5L Prompt Architecture)
+Viết prompt tiếng Anh theo đúng thứ tự liền mạch:
+1. **L1 — Frame & Optics:** Tỷ lệ 9:16, thời lượng (5–8s), chất lượng quay smartphone đời thường.
+2. **L2 — Subject Lock:** Nhân vật người Việt + Product Lock (chất liệu, màu, tỷ lệ so với tay) + quy tắc cầm nắm T1–T5.
+3. **L3 — VN Set Field:** Bối cảnh Việt Nam, hướng sáng tự nhiên, đồ vật phụ tĩnh gọn gàng.
+4. **L4 — Beat Flow (2 Nhịp Tươi Mới):**
+   - **Nhịp 1 (`0–8s` — Hook & Công năng):** Mở ngay bằng khoảnh khắc tươi sáng, năng động cho thấy công dụng thật (POV tay thao tác, sản phẩm đang hoạt động hoặc tình huống đời sống gần gũi).
+   - **Nhịp 2 (`8–15.85s` — Đổi góc & Trải nghiệm thật):** **Đổi hẳn góc máy, bố cục và bối cảnh** (ví dụ từ ngoài trời/phòng khách sang góc cận bàn/chi tiết nổi bật hoặc ngược lại) để tạo cảm giác tươi mới, kết thúc gọn đẹp chốt CTA.
+   - **Đa dạng chuyển động máy:** Không lặp `slow straight push-in` cho cả 2 clip — phối hợp tự nhiên (`handheld POV`, `lateral slide`, `gentle tracking`, `short reveal`, `smooth pull-back`…).
+5. **L5 — Audio & Timing Lock:**
+   - *Voiceover / B-roll Mode (Mặc định — chống lệch lip-sync 100%):* Chỉ mô tả âm thanh môi trường thật (tiếng phòng yên tĩnh, tiếng chạm nhẹ, tiếng đặt đồ) và ghi rõ nhân vật **giữ miệng khép/cười nhẹ tự nhiên, không nói trước camera** (tập trung vào thao tác tay, sản phẩm, ánh sáng, góc nghiêng). **KHÔNG** nhúng câu thoại vào prompt Veo để Veo không tự sinh khẩu hình. Khi dựng cuối, **mute 100% audio raw của Veo** và lồng voiceover `Zephyr` (`D0X`) phủ lên đúng nhịp hình.
+   - *Talking-Head Mode (Tùy chọn — chỉ dùng khi người dùng yêu cầu nói trực tiếp):* Nhúng chính xác câu thoại tiếng Việt `D0X` vào L5 để tạo khẩu hình, rồi đưa qua công cụ AI lip-sync hoặc căn `adelay`/`atempo` khi dựng.
+
+---
+
+## 4. Sinh Voice Riêng Bằng VoiceStudio Local / Gemini TTS (Voice Lock & Sync)
+
+Khi dựng video, **KHÔNG dùng thoại raw từ video Veo** trong bản xuất cuối. Toàn bộ lời thoại phải được render riêng bằng giọng **`Zephyr`** (hoặc VoiceStudio local) và map 1-1 với nhịp hình của từng scene theo chế độ **Voiceover / B-roll**.
+
+### A. Quy tắc khóa nhất quán Scene ↔ Voice (`Dialogue ID Lock`)
+- **Một nguồn thoại duy nhất:** Mỗi câu thoại gắn cố định một mã (`D01`, `D02`, `D03`...) ánh xạ 1-1 với từng scene (`Scene 1`, `Scene 2`, `Scene 3`...).
+- **Khớp nguyên văn 100%:** Lưu câu thoại tiếng Việt duy nhất trong `voice_manifest.json` (`text`). Ở chế độ **Voiceover / B-roll mặc định**, không bắt Veo nhại lời thoại trên hình — chỉ đồng bộ nội dung lời đọc với hành động tay/sản phẩm trong cảnh. (Chỉ khi bật *Talking-Head Mode* mới đặt nguyên văn câu thoại vào `L5`.)
+- **Khóa hồ sơ giọng xuyên suốt:** **BẮT BUỘC khóa cứng giọng nữ `Zephyr` (miền Nam, hiền hòa đời thường)** cho tất cả các dòng `D01..D0N` (**không dùng** `Ngọc Lan (AFF)` / `d658f78b`).
+- **Khóa thời lượng vừa khít scene:**
+  - Clip **5 giây (nhịp nhanh):** tối đa **18–20 từ**.
+  - Clip **8 giây (chuẩn TVC nhanh, không để trống):** **~33–36 từ/cảnh** (tổng **`~66–72 từ`** cho bản **`2 × 8.0s = ~15.85s`**, lấp kín **`95–100%`** âm thanh).
+  - Đảm bảo lời đọc liền mạch, chỉ chừa nhịp thở rất ngắn (~0.15–0.25s).
+
+### B. Tham số chuẩn gọi VoiceStudio Local (`localhost:3900`, `multipart/form-data`)
+Render từng dòng `D01..D0N` thành file WAV riêng trong thư mục theo mã local (`products/#NNN/voice/D01_scene1.wav`, `products/#NNN/voice/D02_scene2.wav`...) theo đúng chuẩn từ `/Users/haibui/Desktop/youtube/voice/tts_pipeline.py` (**không dùng `curl` chứa URL loopback**, gọi qua Python `http.client.HTTPConnection("localhost", 3900)` gửi **`POST /generate` dạng `multipart/form-data`**):
+- `profile_id`: `"Zephyr"` *(cần tạo/clone profile `Zephyr` trên VoiceStudio local trước nếu dùng `localhost:3900`, vì `youtube/voice/voice_registry.json` hiện chưa có `Zephyr` — hoặc render thẳng bằng Gemini TTS giọng `Zephyr`)*
+- `engine`: `"omnivoice"`
+- `language`: `"Vietnamese"`
+- `speed`: `"1.0"`
+- `text`: `<chính xác câu thoại D0X khớp voice_manifest.json>`
+
+**Các profile phụ tham khảo** (nguồn: `/Users/haibui/Desktop/youtube/voice/voice_registry.json`, **bỏ `d658f78b` Ngọc Lan khỏi mặc định**):
+- `9cc6de6b` — **Tuấn Anh (AFF)**: nam trẻ 25–35t **miền Nam**, thân thiện
+- `c77ba94e` — **Cô Hạnh (AFF)**: nữ trung niên 48–60t **miền Nam**, ấm áp
+- `18f2f85e` — **Main Voice**: nữ kể chuyện kênh YouTube
+
+**Verify STT & hậu kỳ:**
+- Sau khi sinh từng file WAV, gửi `POST /transcribe` (`multipart/form-data`, `language="vi"`, field file `audio`) trên `localhost:3900` để kiểm tra đủ từ (hoặc chạy Whisper local `language="vi"`).
+- Chuẩn hậu kỳ `ffmpeg` (`/opt/homebrew/bin/ffmpeg`): `highpass=f=60`, `atempo` (`0.88–1.18`), **`loudnorm=I=-14:TP=-1.5:LRA=7`**, `afade=in 0.02s / out 0.04s`, xuất `48kHz mono` khi ghép video. Khi ghép thêm `0.45s` cover, **bắt buộc render 2 bước** (`_cover.mp4` + `_body.mp4` rồi `-f concat -c copy`) để tránh treo FFmpeg khi trộn `concat` + `xfade` + PNG `-loop 1`.
+- Script mẫu sẵn dùng: `gen_voice_005_006.py` + `gen_voice_009.py` (`vs.process_project(PROJ)`). **Bắt buộc giữ đúng 2 key `"audio_file"` và `"script"` trong `voice_manifest.json`** để không phát sinh lỗi `TypeError`.
+
+### C. Quy trình verify & ghép Voiceover khi dựng
+1. **Mute 100% audio raw:** Tắt toàn bộ âm thanh gốc của clip Veo khi ghép; chỉ ghép file WAV voiceover `Zephyr` sạch.
+2. **Verify đủ chữ (`language="vi"`):** Chạy `POST /transcribe` hoặc Whisper kiểm tra **100% các file WAV** so với câu gốc `D01..D0N`. File nào mất chữ, sai dấu hoặc cụt đuôi thì render lại đúng dòng đó.
+3. **Canh nhịp hình (Voiceover Timing):** Chèn mỗi `D0X` lệch nhẹ đầu cảnh (`~0.2–0.5s`) để khớp chuyển động tay/sản phẩm và chừa khoảng thở tự nhiên trước khi cắt sang cảnh sau; chỉ chỉnh `atempo` (`0.88–1.18`) nếu cần rút/kéo nhẹ độ dài cho vừa clip.
+
+---
+
+## 5. Quy trình tự động trọn gói khi có thông tin sản phẩm (Auto-Pipeline — Không đợi nhắc)
+
+Ngay khi người dùng cung cấp thông tin/link/markdown sản phẩm, **tự động thực thi liền mạch cả 5 bước trong một lượt mà KHÔNG chờ nhắc từng bước**:
+1. **Cấp mã local `#NNN` & tạo sẵn toàn bộ cây thư mục:** Kiểm tra `products/` để lấy số thứ tự tiếp theo và tạo ngay `products/#NNN_<slug>/` kèm đủ **5 thư mục con**: `ref/`, `keyframes/`, `clips/`, `voice/`, `output/`.
+2. **Tải & soi ảnh gốc:** Tự tải toàn bộ ảnh sản phẩm thật (bỏ ảnh trùng & sản phẩm gợi ý khác) về `products/#NNN_<slug>/ref/`, xem trực tiếp ảnh để khóa đúng hình dáng, màu sắc, chi tiết vật lý vào `Product Lock`.
+3. **Sinh & lưu keyframe `9:16`:** Dùng ảnh thật trong `ref/` làm tham chiếu sinh keyframe Scene 1, sau đó dùng Scene 1 làm anchor để sinh các keyframe tiếp theo (`Scene 2..N`) giữ nhất quán mặt, tóc, phụ kiện, bối cảnh và sản phẩm; lưu toàn bộ vào `products/#NNN_<slug>/keyframes/`. Ưu tiên góc **B-roll / tay thao tác / góc nghiêng / cười nhẹ không nói** và áp dụng quy tắc **Start–End KF**:
+   - **Tier 1** (chuyển động nhỏ, giữ nguyên trạng thái): chỉ sinh **1 Start KF** (`kf_0X_sceneX.png`).
+   - **Tier 2** (có thay đổi trạng thái rõ ràng như đổi màu ánh sáng, bật/tắt, chạm nút, nhấn vòi): **bắt buộc sinh cặp Start–End KF** (`kf_0X_sceneX_start.png` và `kf_0X_sceneX_end.png`).
+4. **Tự kiểm tra chéo KF ↔ Prompt & lưu file:** Soát trực tiếp từng keyframe vừa sinh so với prompt (tay trái/phải đang thao tác, tư thế ở `0s` khớp Start KF, số lượng chi tiết vật lý trên sản phẩm, miệng nhân vật khép hờ tự nhiên), chỉnh prompt nếu lệch, rồi ghi `prompts.md` và `voice_manifest.json` (khóa `profile_id: "Zephyr"`, `accent: "Southern Vietnamese"`, `mode: "voiceover_broll"`).
+5. **TỰ ĐỘNG show trọn bộ KF + Prompt lên chat (Bắt buộc):** Sau khi lưu xong, **luôn nhúng trực tiếp toàn bộ keyframe** (gồm cả `Start KF` và `End KF` với cảnh Tier 2) kèm **code block prompt Veo 3 đầy đủ của từng scene** ngay trong khung chat (không tóm tắt, không chỉ gửi link file) cùng đường dẫn tới `prompts.md`, `voice_manifest.json` và `keyframes/`.
+
+---
+
+## 6. Định dạng đầu ra bắt buộc (Fixed Output Format)
+
+Mỗi lần người dùng gọi skill, luôn trả về đúng **5 phần**:
+
+1. **Tóm tắt cấu hình:** Mã local (`#NNN`, *chỉ dùng sắp xếp file trên máy*) | Ngành hàng (T1–T5) | Số cảnh & Thời lượng | Bối cảnh VN | Chế độ Voice (`Voiceover B-roll — Mặc định` / `Talking-Head`).
+2. **Bảng Khóa Nhất Quán (Lock Table):**
+   - Sản phẩm (chất liệu, màu sắc, tỷ lệ so với tay)
+   - Nhân vật (ngoại hình, trang phục, phụ kiện, *không nói/miệng khép hờ tự nhiên*)
+   - Hành động an toàn (Tier 1/2)
+   - Khóa giọng (vùng miền, sắc thái, `profile_id`, `engine="omnivoice"`, `speed=1.0`)
+3. **Prompt Veo 3 (Code Block — Copy dùng ngay):**
+   - Chia rõ từng cảnh nếu video dài hơn 8 giây (`Scene 1 (0–8s)`, `Scene 2 (8–16s)`...).
+   - Ở chế độ **Voiceover / B-roll (mặc định)**, prompt Veo chỉ mô tả ambient SFX & nhân vật **không mấp máy môi/không nói trước camera**; mã `D01`, `D02`... map trực tiếp sang gói voiceover ở phần 4.
+4. **Gói Sinh Voice — VoiceStudio Local / Gemini TTS (Map 1-1 với Scene):**
+   - Xuất bảng/khối cấu hình (`YAML` hoặc `JSON` gọn) gồm: `dialogue_id` (`D01..D0N`), `scene`, `time_window`, `profile_id`, `engine`, `language`, `speed`, `output_wav`, và `text` (**map 1-1 với nhịp hành động từng scene**; trùng nguyên văn L5 nếu dùng Talking-Head Mode).
+   - Kèm ghi chú ngắn số từ từng câu + nhắc verify STT/Whisper (`language="vi"`) và canh nhịp `~0.2–0.5s` đầu cảnh (`atempo=0.88–1.18` nếu cần).
+5. **Lưu ý rủi ro & tuân thủ (2–3 gạch đầu dòng ngắn):** Điểm dễ lỗi cần để ý khi render Veo, chạy voiceover hoặc đăng lên TikTok Shop VN.
+
+---
+
+## 7. Quy trình Tự Học & Tự Cải Thiện (Self-Learning & Continuous Improvement Loop)
+
+Mỗi lần chạy dự án `#NNN` mới, **bắt buộc khép kín 4 bước tự học** liên kết trực tiếp với file [`lessons_learned.md`](./lessons_learned.md):
+
+1. **Trước khi viết Keyframe & Prompt (`Pre-Run Recall`):** Đọc toàn bộ `lessons_learned.md` để áp dụng ngay mọi bản vá đã kiểm chứng (ví dụ: không nhắc từ khóa cấm gây negative-token bias như *"glowing red/orange coils"*, dùng Pillow PNG pill thay `drawtext`, chuẩn `2 × 8.0s = ~15.85s` với voiceover lấp kín `95–100%`).
+2. **Chuẩn Prompt 8 Khối siêu chi tiết (`Ultra-Detailed Prompt Standard`):** Không viết prompt ngắn/chung chung. Mọi scene `8.0s` đều phải đủ **8 khối khóa**:
+   - `FLOW / VEO CONFIG` (`Model Lock: Google Veo (Veo 3 / Veo 3.1)`, `Aspect Ratio: STRICT Vertical 9:16`, đúng Start Frame, `8.0s`, `24/30fps`, `Fast Commercial B-roll`, không nói).
+   - `CAMERA & OPTICS` (quang học **smartphone dọc tràn viền full-bleed 9:16**, nét tự nhiên, ánh sáng đời thật — **KHÔNG** dùng `"35mm cinema lens"` hay `"organic filmic grain"`; mỗi cảnh chọn chuyển động máy **khác nhau** phù hợp nhịp dựng).
+   - `PRODUCT LOCK` (tỷ lệ tương đối, chất liệu, bóng tiếp xúc, chi tiết nút/lưới/LED/logo + mô tả **khẳng định** trạng thái vật lý đúng; tách riêng trạng thái đóng/mở nắp theo cảnh).
+   - `CHARACTER & WARDROBE / HAND LOCK` (khi có mặt người thì giữ miệng khép hờ tự nhiên, bàn tay chuẩn 5 ngón; **khuyến khích cảnh POV tay/faceless/lifestyle** thay vì ép mọi cảnh có người đứng cười nhìn camera).
+   - `ENVIRONMENT & LIGHTING LOCK` (bố cục phòng, đạo cụ, bokeh hậu cảnh, hướng sáng chính — **khác biệt rõ góc máy/bối cảnh giữa các cảnh** để giữ nhịp cuốn).
+   - `TIMELINE / SECOND-BY-SECOND CHOREOGRAPHY` (chia nhịp rõ kèm **hành động minh họa công năng có chủ đích** — không lạm dụng `"motionless/completely stationary"` làm video đơ — và vector nối cảnh `cut`/`match-cut`/`smoothright`).
+   - `AUDIO / AMBIENT SFX ONLY` (chỉ âm phòng/SFX nhẹ; tuyệt đối không chèn thoại/nhạc vào Veo).
+   - `POSITIVE-FIRST DEFECT GUARD` (ưu tiên câu khẳng định trạng thái sạch; chỉ giữ cấm gọn, không lặp từ khóa dễ kích hoạt lỗi).
+3. **Sau khi xuất video (`Mandatory Visual QA & Audio Check`):**
+   - Trích ít nhất **3 frame thật** (Cảnh 1, điểm nối `xfade`, Cảnh 2) và kiểm tra trực tiếp bằng mắt (chữ `KT:`, logo, bàn tay, màu sắc, ánh sáng, không lỗi AI).
+   - Đo `ffprobe` (`1080×1920`, `30fps`, `h264`, `aac 48kHz`) và `ebur128` (`I ≈ -14 LUFS`, `LRA` gọn).
+   - Mặc định ưu tiên tận dụng **trọn vẹn `2 × 8.0s = ~15.85s`** (`xfade=smoothright:0.15s:offset=7.85`) kèm giọng đọc **`Zephyr` (`vi-VN`, ~66–72 từ, `active_audio 95–100%`)** — chỉ cắt ngắn về ~10s khi sản phẩm thực sự cần loop siêu ngắn.
+4. **Ghi nhận bài học (`Post-Mortem Log`):** Ngay khi phát hiện bất kỳ lỗi mới nào (từ Veo, keyframe, TTS hoặc FFmpeg) hoặc tìm được cải tiến tốt hơn, **tự động ghi thêm 1 dòng vào `lessons_learned.md`** (Ngày | Dự án | Lỗi phát hiện | Nguyên nhân gốc | Quy tắc phòng tránh mới) và đồng bộ lại vào `SKILL.md` nếu là quy tắc dùng chung.
+
+---
+
+## 8. Quy trình Tạo Caption Chuẩn SEO TikTok Shop VN (`caption.txt` — Tự động cho mọi dự án)
+
+Sau khi hoàn tất video (hoặc song song khi xuất `prompts.md`), **tự động lưu file `products/#NNN_<slug>/caption.txt`** gồm đúng **5 phần cố định**:
+
+1. **Dòng 1 — Hook + Từ khóa chính (`~80–100` ký tự):** Chứa đúng cụm từ người mua hay gõ tìm trên TikTok Shop để hiển thị trọn trước chữ *"xem thêm"*.
+2. **Dòng 2 — Lợi ích thật + Từ khóa phụ:** Tóm gọn 2–3 điểm ăn tiền từ thông số thực tế (**cấm giá tiền cứng, cấm mã `#NNN`, cấm từ khẳng định tuyệt đối/y tế** như *cam kết 100%, tốt nhất, số 1*).
+3. **Dòng 3 — CTA mềm:** Dẫn tự nhiên về giỏ hàng góc trái hoặc câu hỏi khơi gợi bình luận.
+4. **Bộ 5–6 Hashtag theo phễu 3 tầng:** `2` thẻ rộng (ngành hàng) + `2` thẻ ngách (nhu cầu/tính năng) + `1–2` thẻ thương hiệu/mã sản phẩm (không spam 15–20 hashtag).
+5. **Bình luận ghim + Checklist đăng thủ công:**
+   - 1 câu bình luận ghim giải đáp lưu ý thật từ review khách (giảm hoàn hàng & tăng SEO bình luận).
+   - Nhắc bật **`Nội dung do AI tạo`**, thêm nhạc nền **TikTok Commercial Sound (`5–15%`)**, và gắn đúng giỏ hàng sản phẩm.
+
+---
+
+## 9. Thumbnail & Opening Cover (`THUMB_1080x1920.png` — Nhúng `0.45s` đầu video)
+
+Mỗi dự án `#NNN` **bắt buộc tạo ảnh bìa chuẩn `1080×1920`** lưu tại `output/THUMB_1080x1920.png` (từ keyframe sản phẩm đẹp nhất) và **nhúng `0.45s` làm frame mở đầu** trong video final:
+
+- **Triple Safe-Zone TikTok:** Toàn bộ chữ đặt gọn trong vùng trung tâm **`y=820..1180`** (an toàn đồng thời cho khung `9:16`, lưới hồ sơ `3:4` `y=240..1680` và crop vuông `1:1` `y=420..1500`).
+- **Thiết kế chuẩn:** Banner bo góc tối mờ (`fill=(12,16,22,188)`), font **`Arial Bold.ttf`** chuẩn dấu tiếng Việt, tiêu đề trắng ngắn gọn tên sản phẩm + 1 **pill cam** nổi bật 2–3 ưu điểm chính.
+- **Cấm:** không ghi mã local `#NNN`, không ghi *REVIEW SẢN PHẨM*, không để chữ đè mặt hoặc mép cắt.
+- **Đồng bộ âm thanh:** khi ghép `0.45s` cover vào đầu video, dịch voiceover bắt đầu từ **`adelay=450|450`** để lời đọc khớp ngay khoảnh khắc cảnh 1 chuyển động.
+
+---
+
+## 10. Quy trình Dọn Rác Tự Động (`Auto-Cleanup` — Bắt buộc mỗi dự án)
+
+Mỗi dự án `#NNN` tự động dọn sạch theo **2 mốc**:
+
+1. **Mốc 1 — Sau khi tạo & duyệt xong `keyframes/` + `output/THUMB_1080x1920.png`:**
+   - **Xóa toàn bộ ảnh gốc sản phẩm trong `ref/`** (`*.webp`, `*.png`, `*.jpg`, `*.jpeg`), giữ thư mục `ref/` trống cho gọn (vì từ bước render Veo/Flow chỉ cần `keyframes/`).
+2. **Mốc 2 — Sau khi ghép & QA xong `output/final_*.mp4`:**
+   - **Xóa toàn bộ file tạm và bản nháp cũ đã bị thay thế:** `_cover.mp4`, `_body.mp4`, `_kt_overlay.png`, `_concat.txt`, các file voice/script bản cũ (ví dụ bản 10s khi đã chốt bản 16s), và ảnh QA trích xuất tạm trong `/tmp/*_qc_*.png`.
+3. **Danh sách giữ lại cố định (KHÔNG xóa):**
+   - `keyframes/` (`1.png..N.png`), `clips/` (`1.mp4..N.mp4`), `voice/` (bản đang dùng), `output/THUMB_1080x1920.png`, `output/final_*.mp4`, `prompts.md`, `voice_manifest.json`, `caption.txt`, và script render đang dùng.
+

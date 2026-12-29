@@ -1,0 +1,37 @@
+{
+  "product_slug": "may_suoi_forseti_fhk688",
+  "mode": "voiceover_broll_fast16s",
+  "target_duration_sec": 15.85,
+  "voice": {
+    "name": "Zephyr",
+    "language_code": "vi-VN",
+    "accent": "Southern Vietnamese",
+    "file": "voice/fhk688_fast16s_zephyr.wav",
+    "measured_duration_sec": 15.65,
+    "active_audio_pct": 96.8,
+    "word_count": 71,
+    "wps": 4.54,
+    "loudnorm_target": "-14 LUFS"
+  },
+  "script": "Trời lạnh có máy sưởi gốm Forseti này là ấm hẳn liền! Công suất lớn làm ấm chỉ hai mươi giây, ba chế độ gió mát đến sưởi nóng dùng quanh năm. Không đốt khí, không khô da hay chói mắt ban đêm. Có sẵn remote, hẹn giờ mười hai tiếng, tự ngắt khi nghiêng đổ cực an toàn cho bé. Bảo hành hai năm, bấm giỏ hàng chốt ngay nha!",
+  "scenes": [
+    {
+      "id": 1,
+      "keyframe": "keyframes/1.png",
+      "clip": "clips/1.mp4",
+      "duration_sec": 8.0,
+      "vo_cue": "Trời lạnh có máy sưởi gốm Forseti này là ấm hẳn liền! Công suất lớn làm ấm chỉ hai mươi giây, ba chế độ gió mát đến sưởi nóng dùng quanh năm."
+    },
+    {
+      "id": 2,
+      "keyframe": "keyframes/2.png",
+      "clip": "clips/2.mp4",
+      "duration_sec": 8.0,
+      "vo_cue": "Không đốt khí, không khô da hay chói mắt ban đêm. Có sẵn remote, hẹn giờ mười hai tiếng, tự ngắt khi nghiêng đổ cực an toàn cho bé. Bảo hành hai năm, bấm giỏ hàng chốt ngay nha!"
+    }
+  ],
+  "post_overlay": {
+    "corner_spec": "KT: 90cm x 30cm x 12cm",
+    "transition": "xfade=transition=smoothright:duration=0.15:offset=7.85"
+  }
+}

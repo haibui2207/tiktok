@@ -1,0 +1,50 @@
+{
+  "product_id": "1736109254937118529",
+  "project": "#005_tai_nghe_day_halfsun",
+  "color_featured": "Trắng",
+  "mode": "voiceover_broll",
+  "voice_engine": "text_to_speech:generate_speech",
+  "profile_id": "Zephyr",
+  "voice": "Zephyr",
+  "language_code": "vi-VN",
+  "accent": "Southern Vietnamese (giọng miền Nam), calm warm everyday tone",
+  "audio_file": "voice/halfsun_fast16s_zephyr.wav",
+  "word_count": 67,
+  "target_video_body_seconds": 15.85,
+  "cover_seconds": 0.45,
+  "expected_final_seconds": 16.30,
+  "script": "Ai hay nghe nhạc hay họp online mà ngại canh sạc pin thì em tai nghe có dây Halfsun này tiện ghê nè! Kiểu dáng bán nhét tai nhẹ nhàng, đeo lâu vẫn thấy êm, có sẵn cụm phím tăng giảm âm lượng với micro đàm thoại rõ ràng. Đủ ba đầu cắm thông dụng từ giắc tròn ba phẩy năm, Type-C tới Lightning, bấm giỏ hàng chọn đúng cổng nha!",
+  "scenes": [
+    {
+      "dialogue_id": "D01",
+      "scene": 1,
+      "time_window": "0.0s–8.0s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D01_scene1.wav",
+      "text": "Ai hay nghe nhạc hay họp online mà ngại canh sạc pin thì em tai nghe có dây Halfsun này tiện ghê nè! Kiểu dáng bán nhét tai nhẹ nhàng, đeo lâu vẫn thấy êm,"
+    },
+    {
+      "dialogue_id": "D02",
+      "scene": 2,
+      "time_window": "8.0s–15.85s",
+      "profile_id": "Zephyr",
+      "engine": "omnivoice",
+      "language": "Vietnamese",
+      "speed": 1.0,
+      "output_wav": "voice/D02_scene2.wav",
+      "text": "có sẵn cụm phím tăng giảm âm lượng với micro đàm thoại rõ ràng. Đủ ba đầu cắm thông dụng từ giắc tròn ba phẩy năm, Type-C tới Lightning, bấm giỏ hàng chọn đúng cổng nha!"
+    }
+  ],
+  "verified_specs_source": {
+    "brand": "Halfsun",
+    "style": "Tai nghe có dây bán nhét tai (half-in-ear) màu trắng",
+    "connectors": ["3.5mm", "Type-C (tích hợp DAC)", "Lightning (kết nối Bluetooth trước khi nghe)"],
+    "inline_controls": "Phím +/- âm lượng, nút giữa nghe/tạm dừng/chuyển bài, micro tích hợp",
+    "warranty": "1 năm",
+    "rating": "4.4 (9.3K đánh giá, 188.8K đã bán)",
+    "review_caveat": "Phiên bản Lightning cần bật Bluetooth rồi cắm vào và bấm kết nối theo hoạt ảnh hiển thị; máy có cả cổng 3.5mm và Type-C thì chọn bản 3.5mm."
+  }
+}
