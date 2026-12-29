@@ -1,7 +1,7 @@
 ---
 name: tiktok
 description: Skill chuyên viết prompt tạo video AI bán hàng (e-commerce) tối ưu cho Veo 3 / Veo 2 tại thị trường Việt Nam (TikTok Shop VN, Shopee Video, Reels), mặc định chế độ Voiceover / B-roll (không mấp máy môi, không lệch lip-sync) kèm gói sinh voice riêng nhất quán từng scene. Chỉ xuất prompt & cấu hình/kịch bản voice, không tự render video.
-version: 2.7.0
+version: 2.9.1
 ---
 
 # Veo 3 E-Commerce Prompt Skill (Thị trường Việt Nam)
@@ -167,34 +167,63 @@ Mỗi lần người dùng gọi skill, luôn trả về đúng **5 phần**:
 Mỗi lần chạy dự án `#NNN` mới, **bắt buộc khép kín 4 bước tự học** liên kết trực tiếp với file [`lessons_learned.md`](./lessons_learned.md):
 
 1. **Trước khi viết Keyframe & Prompt (`Pre-Run Recall`):** Đọc toàn bộ `lessons_learned.md` để áp dụng ngay mọi bản vá đã kiểm chứng (ví dụ: không nhắc từ khóa cấm gây negative-token bias như *"glowing red/orange coils"*, dùng Pillow PNG pill thay `drawtext`, chuẩn `2 × 8.0s = ~15.85s` với voiceover lấp kín `95–100%`).
-2. **Chuẩn Prompt 8 Khối siêu chi tiết (`Ultra-Detailed Prompt Standard`):** Không viết prompt ngắn/chung chung. Mọi scene `8.0s` đều phải đủ **8 khối khóa**:
-   - `FLOW / VEO CONFIG` (`Model Lock: Google Veo (Veo 3 / Veo 3.1)`, `Aspect Ratio: STRICT Vertical 9:16`, đúng Start Frame, `8.0s`, `24/30fps`, `Fast Commercial B-roll`, không nói).
-   - `CAMERA & OPTICS` (quang học **smartphone dọc tràn viền full-bleed 9:16**, nét tự nhiên, ánh sáng đời thật — **KHÔNG** dùng `"35mm cinema lens"` hay `"organic filmic grain"`; mỗi cảnh chọn chuyển động máy **khác nhau** phù hợp nhịp dựng).
-   - `PRODUCT LOCK` (tỷ lệ tương đối, chất liệu, bóng tiếp xúc, chi tiết nút/lưới/LED/logo + mô tả **khẳng định** trạng thái vật lý đúng; tách riêng trạng thái đóng/mở nắp theo cảnh).
-   - `CHARACTER & WARDROBE / HAND LOCK` (khi có mặt người thì giữ miệng khép hờ tự nhiên, bàn tay chuẩn 5 ngón; **khuyến khích cảnh POV tay/faceless/lifestyle** thay vì ép mọi cảnh có người đứng cười nhìn camera).
-   - `ENVIRONMENT & LIGHTING LOCK` (bố cục phòng, đạo cụ, bokeh hậu cảnh, hướng sáng chính — **khác biệt rõ góc máy/bối cảnh giữa các cảnh** để giữ nhịp cuốn).
-   - `TIMELINE / SECOND-BY-SECOND CHOREOGRAPHY` (chia nhịp rõ kèm **hành động minh họa công năng có chủ đích** — không lạm dụng `"motionless/completely stationary"` làm video đơ — và vector nối cảnh `cut`/`match-cut`/`smoothright`).
-   - `AUDIO / AMBIENT SFX ONLY` (chỉ âm phòng/SFX nhẹ; tuyệt đối không chèn thoại/nhạc vào Veo).
-   - `POSITIVE-FIRST DEFECT GUARD` (ưu tiên câu khẳng định trạng thái sạch; chỉ giữ cấm gọn, không lặp từ khóa dễ kích hoạt lỗi).
-3. **Sau khi xuất video (`Mandatory Visual QA & Audio Check`):**
-   - Trích ít nhất **3 frame thật** (Cảnh 1, điểm nối `xfade`, Cảnh 2) và kiểm tra trực tiếp bằng mắt (chữ `KT:`, logo, bàn tay, màu sắc, ánh sáng, không lỗi AI).
+2. **Chuẩn Keyframe & Prompt 8 Khối `#009` (`#009_gimbal_c12_plus` — Khóa KỸ THUẬT, ĐA DẠNG Bối Cảnh & Nhân Vật):** Lấy **`#009_gimbal_c12_plus`** làm chuẩn **kỹ thuật, nhịp dựng và cấu trúc prompt** — **TUYỆT ĐỐI KHÔNG copy cứng cùng 1 cô gái áo trắng & quán cà phê sân vườn** cho mọi sản phẩm:
+   - **Đa dạng nhân vật & bối cảnh bắt buộc (Anti-Clone Rule):** Mỗi sản phẩm `#NNN` phải chọn **nhân vật, trang phục, kiểu tóc và bối cảnh đời thường Việt Nam riêng biệt** khớp đúng công năng thật (ban công chung cư, phòng làm việc, sân bay/homestay, đảo bếp, bàn trang điểm buổi tối, công viên/vỉa hè, trong ô tô, đường ven biển, quán cà phê tối/sáng...). Không lặp cùng 1 outfit + bối cảnh cho 2 mã liền kề.
+   - **Chuẩn Keyframe 2 Nhịp tương phản (`keyframes/1.png`, `keyframes/2.png`, bắt buộc neo từ ảnh thật `ref/`):**
+     - **Clip 1 (`keyframes/1.png` — `0.0s–8.0s`):** Bối cảnh đời thật phù hợp sản phẩm, thể hiện trực tiếp công năng (đang đeo, đang gắn, đang bật, đang sạc, đang quay...). Nếu có người, giữ **cười nhẹ khép môi tự nhiên — không nói/lip-sync**. Chuyển động máy: ưu tiên `smooth subtle handheld lateral tracking drift` hoặc chuyển động trượt ngang/nhẹ tự nhiên.
+     - **Clip 2 (`keyframes/2.png` — `8.0s–15.85s`):** **Đổi hẳn góc máy, khoảng cách và bối cảnh** — ưu tiên góc trên xuống `3/4 POV` mặt bàn/kệ sạch gọn có chiều sâu đời sống + bàn tay phải (`5 ngón tự nhiên, móng cắt gọn`) đưa vào khung tương tác sản phẩm. Chuyển động máy: `smooth gentle diagonal pull-back combined with a subtle upward reveal tilt` (khác hướng Clip 1).
+   - **Chuẩn Prompt 8 Khối Đánh Số (giữ nguyên văn 8 tiêu đề `[1. ...]` .. `[8. ...]`):**
+     1. `[1. FORMAT & ENGINE]` (`Google Veo (Veo 3 / Veo 3.1)`, `full-bleed borderless edge-to-edge 9:16`, `8.0s`, `24fps`/`30fps`, `Fast Commercial B-roll`, Start Frame đúng file, không thoại).
+     2. `[2. CAMERA & OPTICS]` (quang học **smartphone hiện đại tràn viền 9:16**, nét tự nhiên, **KHÔNG** dùng `"35mm cinema lens"` hay `"organic filmic grain"`; 2 clip dùng 2 hướng chuyển động khác nhau).
+     3. `[3. PRODUCT LOCK — <Tên sản phẩm>]` (tỷ lệ tương đối theo tay, chất liệu, màu sắc, nút/lưới/LED/logo khớp ảnh thật; **mô tả khẳng định** trạng thái đúng; **không** ép nắp bản lề/vỏ gập tự bật/đóng trong cùng 1 clip).
+     4. `[4. CHARACTER & HAND LOCK]` *(Clip 1)* / `[4. HAND LOCK]` *(Clip 2)* (miệng khép hờ tự nhiên, bàn tay chuẩn 5 ngón).
+     5. `[5. ENVIRONMENT & LIGHTING LOCK]` (bối cảnh Việt Nam riêng của đúng sản phẩm đó, tương phản rõ giữa Clip 1 và Clip 2).
+     6. `[6. SECOND-BY-SECOND CHOREOGRAPHY (0.0s–8.0s)]` (chia đúng 3 mốc `- 0.0s–2.6s:`, `- 2.6s–5.6s:`, `- 5.6s–8.0s:` kèm vector nối cảnh).
+     7. `[7. AUDIO / AMBIENT SFX ONLY]` (chỉ âm môi trường/SFX nhẹ; cấm thoại/nhạc nền trong Veo).
+     8. `[8. POSITIVE-FIRST DEFECT GUARD]` (câu khẳng định trạng thái sạch, không liệt kê chuỗi phủ định dài).
+3. **Cổng QA quét clip gốc BẮT BUỘC trước khi ghép (`Pre-Merge Raw Clip QA Gate — 4 fps`):**
+   - **CẤM chạy `render_fast16s.py` ghép video khi chưa quét xong từng file trong `clips/` (`1.mp4`, `2.mp4`…).**
+   - Với mỗi clip `8s`, trích **2 lưới `4 fps`** (`0–4s` và `4–8s`, mỗi lưới `tile=4x4`, `scale=360:640`, `-update 1`) rồi **mở xem trực tiếp từng lưới**:
+     - `ffmpeg -y -ss 0 -t 4 -i clips/N.mp4 -vf "fps=4,scale=360:640,tile=4x4" -frames:v 1 -update 1 /tmp/NNN_cN_h1.png`
+     - `ffmpeg -y -ss 4 -t 4 -i clips/N.mp4 -vf "fps=4,scale=360:640,tile=4x4" -frames:v 1 -update 1 /tmp/NNN_cN_h2.png`
+   - **Checklist bắt buộc (chỉ cần dính 1 lỗi → `FAIL`, DỪNG ghép, sửa prompt & báo gen lại đúng clip đó):**
+     1. *Vật lý & bản lề:* nắp/phụ kiện **không** tự bật/đóng khi tay không chạm, không biến mất, không hóa đục/đổi màu.
+     2. *Khớp hành động:* tay chạm/bấm đúng bộ phận và phản ứng vật lý hợp lý (không ấn vào mà đứng đơ vô lý khi thoại nói mở/bật).
+     3. *Bàn tay & giải phẫu:* đủ 5 ngón, không dính ngón, không xuyên thấu sản phẩm.
+     4. *Đuôi clip (`7–8s`):* không chồng mờ (`double-exposure`), không cross-dissolve hay cut cảnh lạ.
+     5. *Watermark / chữ lạ:* ghi nhận rõ nếu còn logo/watermark hoặc text lỗi AI.
+   - **Chỉ khi cả `1.mp4` và `2.mp4` đều `PASS` mới được chạy ghép video.**
+4. **Sau khi xuất video (`Post-Render Visual QA & Audio Check`):**
+   - Trích ít nhất **3 frame thật** (Cảnh 1, điểm nối `xfade`, Cảnh 2) từ `output/final_fast16s.mp4` và kiểm tra trực tiếp bằng mắt (màu sắc, điểm nối sạch, không lỗi AI, chữ overlay nếu có).
    - Đo `ffprobe` (`1080×1920`, `30fps`, `h264`, `aac 48kHz`) và `ebur128` (`I ≈ -14 LUFS`, `LRA` gọn).
    - Mặc định ưu tiên tận dụng **trọn vẹn `2 × 8.0s = ~15.85s`** (`xfade=smoothright:0.15s:offset=7.85`) kèm giọng đọc **`Zephyr` (`vi-VN`, ~66–72 từ, `active_audio 95–100%`)** — chỉ cắt ngắn về ~10s khi sản phẩm thực sự cần loop siêu ngắn.
-4. **Ghi nhận bài học (`Post-Mortem Log`):** Ngay khi phát hiện bất kỳ lỗi mới nào (từ Veo, keyframe, TTS hoặc FFmpeg) hoặc tìm được cải tiến tốt hơn, **tự động ghi thêm 1 dòng vào `lessons_learned.md`** (Ngày | Dự án | Lỗi phát hiện | Nguyên nhân gốc | Quy tắc phòng tránh mới) và đồng bộ lại vào `SKILL.md` nếu là quy tắc dùng chung.
+5. **Ghi nhận bài học (`Post-Mortem Log`):** Ngay khi phát hiện bất kỳ lỗi mới nào (từ Veo, keyframe, TTS hoặc FFmpeg) hoặc tìm được cải tiến tốt hơn, **tự động ghi thêm 1 dòng vào `lessons_learned.md`** (Ngày | Dự án | Lỗi phát hiện | Nguyên nhân gốc | Quy tắc phòng tránh mới) và đồng bộ lại vào `SKILL.md` nếu là quy tắc dùng chung.
 
 ---
 
 ## 8. Quy trình Tạo Caption Chuẩn SEO TikTok Shop VN (`caption.txt` — Tự động cho mọi dự án)
 
-Sau khi hoàn tất video (hoặc song song khi xuất `prompts.md`), **tự động lưu file `products/#NNN_<slug>/caption.txt`** gồm đúng **5 phần cố định**:
+Sau khi hoàn tất video (hoặc song song khi xuất `prompts.md`), **tự động lưu file `products/#NNN_<slug>/caption.txt`** đúng **định dạng dán thẳng** (như `#008`/`#009`/`#010`/`#011`, **CẤM dùng nhãn ngoặc vuông `[HOOK]`/`[CTA]`/`[HASHTAG]` hoặc gạch đầu dòng trong thân caption**):
 
-1. **Dòng 1 — Hook + Từ khóa chính (`~80–100` ký tự):** Chứa đúng cụm từ người mua hay gõ tìm trên TikTok Shop để hiển thị trọn trước chữ *"xem thêm"*.
-2. **Dòng 2 — Lợi ích thật + Từ khóa phụ:** Tóm gọn 2–3 điểm ăn tiền từ thông số thực tế (**cấm giá tiền cứng, cấm mã `#NNN`, cấm từ khẳng định tuyệt đối/y tế** như *cam kết 100%, tốt nhất, số 1*).
-3. **Dòng 3 — CTA mềm:** Dẫn tự nhiên về giỏ hàng góc trái hoặc câu hỏi khơi gợi bình luận.
-4. **Bộ 5–6 Hashtag theo phễu 3 tầng:** `2` thẻ rộng (ngành hàng) + `2` thẻ ngách (nhu cầu/tính năng) + `1–2` thẻ thương hiệu/mã sản phẩm (không spam 15–20 hashtag).
-5. **Bình luận ghim + Checklist đăng thủ công:**
-   - 1 câu bình luận ghim giải đáp lưu ý thật từ review khách (giảm hoàn hàng & tăng SEO bình luận).
-   - Nhắc bật **`Nội dung do AI tạo`**, thêm nhạc nền **TikTok Commercial Sound (`5–15%`)**, và gắn đúng giỏ hàng sản phẩm.
+```text
+<Dòng 1: 1 câu hook súc tích có từ khóa chính, hiển thị trọn trước "xem thêm">
+
+<Đoạn 2: 1 đoạn văn liền mạch 2–3 lợi ích thật từ thông số listing — cấm giá tiền cứng, cấm mã #NNN, cấm khẳng định tuyệt đối/y tế>
+
+<Dòng 3: 1 câu CTA mềm dẫn về giỏ hàng góc trái>
+
+<5–6 hashtag viết thường liền dòng: 2 rộng + 2 ngách + 1–2 thương hiệu/mã>
+
+---
+Bình luận ghim (copy dán sau khi đăng):
+<1 đoạn văn ngắn nêu lưu ý thật từ review khách & phân loại cần chọn đúng để giảm hoàn hàng>
+
+Checklist đăng thủ công:
+- [ ] Bật nhãn "Nội dung do AI tạo"
+- [ ] Thêm nhạc nền TikTok Commercial Sound (âm lượng 5–15%)
+- [ ] Gắn đúng giỏ hàng sản phẩm <Tên sản phẩm>
+- [ ] Chọn ảnh bìa output/THUMB_1080x1920.png (đã nhúng sẵn 0.45s đầu video)
+```
 
 ---
 

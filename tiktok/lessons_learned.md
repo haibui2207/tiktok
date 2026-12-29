@@ -53,3 +53,42 @@
   - `Clip 2` (Đổi hẳn góc máy 3/4 từ trên xuống, bàn gỗ cà phê đầy nắng, `diagonal pull-back + tilt`): sản phẩm gấp gọn cạnh đạo cụ đời sống thật (cà phê sữa đá, kính mát, túi vải), bàn tay 5 ngón cầm bấm remote Bluetooth rời tự nhiên.
   - **Luôn show trực tiếp cả 2 keyframe + 2 code block prompt Veo đầy đủ ngay trên chat** (không chỉ gửi link file).
   - **Lưu ý script voice (`gen_voice_NNN.py`):** Luôn gọi `vs.process_project(PROJ)` (import `gen_voice_005_006 as vs`) và giữ đúng 2 key `"audio_file"` + `"script"` trong `voice_manifest.json` để tránh lỗi `TypeError`.
+
+## 12. `#010_mic_gaeru_k9` & `#011_bluewow_r300_promax` — Ưu tiên keyframe faceless qua bộ lọc Veo 3 & Khóa mẫu `caption.txt` dán thẳng (2026-12-29)
+- **Triệu chứng:** `#010` Clip 1 bị Veo 3 từ chối liên tục khi dùng ảnh cận mặt người thật mở miệng (`keyframes/1.png`), kể cả sau khi đã lọc từ khóa trong prompt.
+- **Giải pháp đã kiểm chứng:** Chuyển sang **keyframe faceless hands-on** (không lộ mặt — vd: tay kẹp mic cổ áo ngoài nắng, tay cầm lưng điện thoại gắn quạt RGB, bàn gỗ sáng 3/4). Cả `#010` và `#011` đều gen Veo 3 mượt ngay lần đầu, đồng thời vẫn giữ **đủ 8 khối chi tiết** trong `prompts.md`.
+- **Chuẩn `caption.txt` cố định:** Giữ đúng dạng dán thẳng như `#008`/`#009` (3 đoạn văn sạch + 1 dòng hashtag thường + `Bình luận ghim (copy dán sau khi đăng):` + `Checklist đăng thủ công:` 4 mục) — **cấm** thêm nhãn ngoặc vuông `[HOOK]`/`[CTA]`/`[HASHTAG]` hoặc gạch đầu dòng trong phần thân caption.
+
+## 13. `#012_may_xay_luhan_500ml` & `#013_may_say_toc_dmp_tech` — QA lưới 16 khung bắt buộc, đồng bộ `image_references` & khóa tồn tại phụ kiện (2026-12-29)
+- **Lỗi thật đã gặp:**
+  1. **Chỉ soi 3 khung tĩnh làm lọt lỗi:** `#012` `clips/1.mp4` bản đầu bị **sinh tố lơ lửng hở đáy**, lưỡi dao đứng im cứng đơ và icon nút nguồn méo sau khi tay rút; `#013` `clips/2.mp4` bản đầu bị **đầu hít nam châm biến mất hoàn toàn** sau khi tay gắn xong rồi rút ra (`~4.0s–5.5s`).
+  2. **Keyframe 1 lệch dáng với Keyframe 2:** `#013` `keyframes/1.png` bản đầu tự vẽ **họng rỗng kiểu Dyson** và đặt 2 nút bấm sai mặt sườn tay cầm, không khớp dáng trụ phẳng kín viền bạc của `keyframes/2.png`.
+  3. **Chữ thumbnail tràn mép phải:** Chữ `C` cuối dòng `MÁY SẤY TÓC SIÊU TỐC` trong `013_THUMB_1080x1920.png` chạm mép khung tối khi chưa đo `textbbox`.
+- **Quy tắc phòng tránh bắt buộc (`#014+`):**
+  1. **QA mọi clip bắt buộc bằng lưới 16 khung (`fps=2,scale=360:640,tile=4x4`):** dùng `-update 1` (không dùng `drawtext` vì Homebrew `ffmpeg 9.1` thiếu `libfreetype`). **CẤM** chỉ kiểm tra 3 khung tĩnh khi chốt PASS.
+  2. **Soi vật lý & vị trí nút ngay trên Keyframe gốc trước khi đưa vào Veo 3:** chất lỏng (sinh tố/nước) phải **ngập sát đáy cối**, nút bấm tối giản trơn (tránh icon nhỏ dễ méo) và đặt đúng mặt công thái học phía ngón cái.
+  3. **Đồng bộ kiểu dáng giữa 2 keyframe bằng `image_references`:** khi tạo `keyframes/1.png` và `keyframes/2.png`, bắt buộc truyền keyframe chuẩn làm `image_references` (`file://...` nếu file nằm trên VM) để giữ nguyên hình dáng, viền kim loại, quai đeo và dây nguồn đồng màu xuyên suốt 2 nhịp.
+  4. **Khóa tồn tại vật thể (Object Permanence Lock) cho phụ kiện tháo lắp:** với thao tác gắn đầu hít nam châm/nắp/phụ kiện, phải ghi rõ trong cả `[ACTION & TIMING]`, `[SPATIAL LOCK]` và `[NEGATIVE CONSTRAINTS]` rằng sau khi gắn xong và rút tay, phụ kiện **dính liền thành 1 khối cứng, nhô rõ và có bóng đổ riêng đến hết giây `8.0s`**.
+  5. **Auto-fit khung chữ Thumbnail:** luôn tính `draw.textbbox` cho cả tiêu đề & phụ đề để căn `card_x1` có lề phải cân đối, và soi lại ảnh thumbnail trước khi bàn giao.
+  6. **Cân bằng chống lỗi nhưng KHÔNG làm đơ khung hình (giữ độ sống động như `#009`):** tuyệt đối không vì khóa chặt vật lý/chống lỗi mà biến clip thành ảnh tĩnh zoom nhẹ. Mỗi clip `8s` vẫn phải có **chuyển động máy mềm mại** (`handheld lateral drift`, `diagonal pull-back + tilt`, `gentle dolly-in`), **tương tác tay/sản phẩm rõ nhịp** (bấm, xoáy, gắn, xoay, đặt xuống) và **chuyển động môi trường tự nhiên** (nắng lay bóng lá, gió lay cây, bọt sinh tố cuộn) — faceless nhưng vẫn tươi sáng, có nhịp sống và năng lượng như `#009_gimbal_c12_plus`.
+
+## 14. `#014`–`#020` — **CẤM tuyệt đối tạo ảnh keyframe không nguồn gốc (2026-12-29)**
+- **Quy tắc tối cao do người dùng đặt:** **CẤM sử dụng hình không nguồn gốc — hình sản phẩm bắt buộc phải được tải từ thông tin sản phẩm được cung cấp.**
+- **Nguyên nhân lỗi trước đó:** Tự dựng `keyframes/1.png`, `keyframes/2.png` chỉ từ mô tả chữ khi thư mục `ref/` còn trống do link CDN TikTok Shop (`ibyteimg.com`) bị chặn trên môi trường Cloud VM.
+- **Quy trình bắt buộc từ nay:**
+  1. **Không có ảnh gốc thật trong `ref/` → KHÔNG tạo keyframe/thumbnail.**
+  2. Tải ảnh gốc từ đúng các link `ibyteimg.com` của listing vào `products/#NNN_<slug>/ref/` (hoặc yêu cầu người dùng kéo thả ảnh gốc vào chat/thư mục `ref/`).
+  3. Mọi lần gọi `image_gen:generate_image` cho `keyframes/1.png` và `keyframes/2.png` phải truyền ảnh thật từ `ref/` vào `image_references` để giữ đúng form dáng, màu sắc, chi tiết và phụ kiện thực tế của shop.
+
+## 15. `#016_op_lung_magsafe_gia_do` — Quét 4fps phát hiện nắp camera tự bật mở & đuôi ghost Veo (2026-12-29)
+- **Lỗi thật đã gặp (bỏ sót ở lượt quét 2fps đầu tiên):**
+  1. `render_fast16s.py` sao chép từ `#015` vẫn trỏ nhầm `VOICE = ROOT / "voice" / "dmp_powerbank_fast16s_zephyr.wav"`.
+  2. **Quét kỹ 4fps `clips/1.mp4` (`0–4s` & `4–8s`) phát hiện 3 lỗi nặng:**
+     - `3.0s–4.5s`: **nắp che camera kính trong tự bật mở/đóng (telekinetic flapping)** và **hóa đục trắng xanh (`3.25s`)** trong khi **không có ngón tay nào chạm vào nắp** (đúng lỗi biến đổi bản lề ở Lesson #7).
+     - `2.0s–5.25s`: ngón tay trái ấn vào chân gập nhưng chân gập đứng im (lệch lời thoại/hành động).
+     - `7.25s–8.0s`: Veo tự tạo **hiệu ứng chồng mờ (double-exposure ghosting)**.
+- **Quy tắc phòng tránh bắt buộc mới:**
+  1. **Quét QA clip có chi tiết bản lề/tay thao tác phải dùng `fps=4` (tách 2 lưới `0–4s` và `4–8s`)**, không chỉ soi 1 lưới `fps=2` thu nhỏ.
+  2. **Khóa cứng 100% nắp che camera bản lề ở trạng thái tĩnh từ Start KF** trong prompt Veo (cấm yêu cầu *nudge open/closed*), tránh lặp lỗi tự lật nắp.
+  3. Luôn kiểm tra tên file `VOICE` trong `render_fast16s.py` khớp `voice_manifest.json` trước khi render.
+
