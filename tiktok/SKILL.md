@@ -120,7 +120,7 @@ Render từng dòng `D01..D0N` thành file WAV riêng trong thư mục theo mã 
 **Verify STT & hậu kỳ:**
 - Sau khi sinh từng file WAV, gửi `POST /transcribe` (`multipart/form-data`, `language="vi"`, field file `audio`) trên `localhost:3900` để kiểm tra đủ từ (hoặc chạy Whisper local `language="vi"`).
 - Chuẩn hậu kỳ `ffmpeg` (`/opt/homebrew/bin/ffmpeg`): `highpass=f=60`, `atempo` (`0.88–1.18`), **`loudnorm=I=-14:TP=-1.5:LRA=7`**, `afade=in 0.02s / out 0.04s`, xuất `48kHz mono` khi ghép video. Khi ghép thêm `0.45s` cover, **bắt buộc render 2 bước** (`_cover.mp4` + `_body.mp4` rồi `-f concat -c copy`) để tránh treo FFmpeg khi trộn `concat` + `xfade` + PNG `-loop 1`.
-- Script mẫu sẵn dùng: `gen_voice_005_006.py` + `gen_voice_009.py` (`vs.process_project(PROJ)`). **Bắt buộc giữ đúng 2 key `"audio_file"` và `"script"` trong `voice_manifest.json`** để không phát sinh lỗi `TypeError`.
+- Script mẫu duy nhất: `scripts/gen_voice.py` (`python3 scripts/gen_voice.py 021` hoặc truyền nhiều mã `021 022` / đường dẫn thư mục). **CẤM tạo thêm file `gen_voice_NNN.py` rác ở thư mục gốc.** **Bắt buộc giữ đúng 2 key `"audio_file"` và `"script"` trong `voice_manifest.json`** để không phát sinh lỗi `TypeError`.
 
 ### C. Quy trình verify & ghép Voiceover khi dựng
 1. **Mute 100% audio raw:** Tắt toàn bộ âm thanh gốc của clip Veo khi ghép; chỉ ghép file WAV voiceover `Zephyr` sạch.
@@ -230,6 +230,13 @@ Mỗi lần chạy dự án `#NNN` mới, **bắt buộc khép kín 4 bước t�
 
 Sau khi hoàn tất video (hoặc song song khi xuất `prompts.md`), **tự động lưu file `products/#NNN_<slug>/caption.txt`** đúng **định dạng dán thẳng** (như `#008`/`#009`/`#010`/`#011`, **CẤM dùng nhãn ngoặc vuông `[HOOK]`/`[CTA]`/`[HASHTAG]` hoặc gạch đầu dòng trong thân caption**):
 
+**Quy chuẩn Hashtag bắt buộc (kết hợp Sản phẩm + File tham chiếu hàng tuần):**
+1. **Nguồn hashtag tham chiếu:** Đọc file [`tiktok/trending_hashtags.md`](./trending_hashtags.md) trước khi viết `caption.txt`.
+2. **Kiểm tra hạn tươi mới (Weekly Refresh Gate):** File `trending_hashtags.md` phải được **làm mới hoàn toàn mỗi sáng Thứ 2 hàng tuần** bằng cách duyệt web research từ khóa viral/trending mới nhất tại Việt Nam (**thay thế** danh sách mới, **xóa bỏ** hashtag cũ hết trend/hết mùa — không chỉ cộng dồn). Nếu thấy ngày cập nhật trong file đã qua Thứ 2 gần nhất (hoặc cũ hơn 7 ngày), **bắt buộc duyệt web cập nhật lại file trước** rồi mới sinh `caption.txt`.
+3. **Cách ghép hashtag trong `caption.txt`:** Viết thường, liền 1 dòng, **kết hợp cả 2 nhóm**:
+   - **Hashtag riêng của sản phẩm:** 2–3 thẻ (ngách công dụng cụ thể + thương hiệu/mã sản phẩm).
+   - **Hashtag từ `trending_hashtags.md`:** lấy các thẻ phù hợp nhất từ các mục đang trend/mùa vụ, TikTok Shop/chuyển đổi, ngành hàng và tối đa 1 thẻ phủ rộng.
+
 ```text
 <Dòng 1: 1 câu hook súc tích có từ khóa chính, hiển thị trọn trước "xem thêm">
 
@@ -237,7 +244,7 @@ Sau khi hoàn tất video (hoặc song song khi xuất `prompts.md`), **tự đ�
 
 <Dòng 3: 1 câu CTA mềm dẫn về giỏ hàng góc trái>
 
-<5–6 hashtag viết thường liền dòng: 2 rộng + 2 ngách + 1–2 thương hiệu/mã>
+<1 dòng hashtag viết thường liền dòng: hashtag riêng của sản phẩm + hashtag từ tiktok/trending_hashtags.md>
 
 ---
 Bình luận ghim (copy dán sau khi đăng):
@@ -267,10 +274,10 @@ Mỗi dự án `#NNN` **bắt buộc tạo ảnh bìa chuẩn `1080×1920`** lư
 
 Mỗi dự án `#NNN` tự động dọn sạch theo **2 mốc**:
 
-1. **Mốc 1 — Sau khi `QA 1 + QA 2 + QA 3` đều `PASS` và tạo/duyệt xong `keyframes/` + `output/THUMB_1080x1920.png`:**
-   - **Xóa toàn bộ ảnh gốc sản phẩm trong `ref/`** (`*.webp`, `*.png`, `*.jpg`, `*.jpeg`), giữ thư mục `ref/` trống cho gọn (vì từ bước render Veo/Flow chỉ cần `keyframes/`). *(Tuyệt đối không xóa `ref/` trước khi **QA 2** đạt `PASS`.)*
+1. **Mốc 1 — Bảo vệ ảnh gốc `ref/` (KHÔNG tự xóa):**
+   - **GIỮ NGUYÊN toàn bộ ảnh gốc sản phẩm trong `ref/`** (`*.webp`, `*.png`, `*.jpg`, `*.jpeg`) xuyên suốt quá trình QA, render và hậu kiểm (bắt buộc để đối chiếu nguồn gốc theo **Lesson #14** và sửa/tạo lại keyframe nếu cần). **Chỉ xóa `ref/` khi người dùng yêu cầu dọn dung lượng thủ công.**
 2. **Mốc 2 — Sau khi ghép & QA xong `output/final_*.mp4`:**
    - **Xóa toàn bộ file tạm và bản nháp cũ đã bị thay thế:** `_cover.mp4`, `_body.mp4`, `_kt_overlay.png`, `_concat.txt`, các file voice/script bản cũ (ví dụ bản 10s khi đã chốt bản 16s), và ảnh QA trích xuất tạm trong `/tmp/*_qc_*.png`.
 3. **Danh sách giữ lại cố định (KHÔNG xóa):**
-   - `keyframes/` (`1.png..N.png`), `clips/` (`1.mp4..N.mp4`), `voice/` (bản đang dùng), `output/THUMB_1080x1920.png`, `output/final_*.mp4`, `prompts.md`, `voice_manifest.json`, `caption.txt`, và script render đang dùng.
+   - `product_info.md`, `ref/` (ảnh gốc sản phẩm làm bằng chứng nguồn gốc & QA), `keyframes/` (`1.png..N.png`), `clips/` (`1.mp4..N.mp4`), `voice/` (bản đang dùng), `output/THUMB_1080x1920.png`, `output/final_*.mp4`, `prompts.md`, `voice_manifest.json`, `caption.txt`, và script render đang dùng.
 
