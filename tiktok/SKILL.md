@@ -1,7 +1,7 @@
 ---
 name: tiktok
 description: Skill chuyên viết prompt tạo video AI bán hàng (e-commerce) tối ưu cho Veo 3 / Veo 2 tại thị trường Việt Nam (TikTok Shop VN, Shopee Video, Reels), mặc định chế độ Voiceover / B-roll (không mấp máy môi, không lệch lip-sync) kèm gói sinh voice riêng nhất quán từng scene. Chỉ xuất prompt & cấu hình/kịch bản voice, không tự render video.
-version: 2.9.1
+version: 2.9.2
 ---
 
 # Veo 3 E-Commerce Prompt Skill (Thị trường Việt Nam)
@@ -131,8 +131,13 @@ Render từng dòng `D01..D0N` thành file WAV riêng trong thư mục theo mã 
 
 ## 5. Quy trình tự động trọn gói khi có thông tin sản phẩm (Auto-Pipeline — Không đợi nhắc)
 
-Ngay khi người dùng cung cấp thông tin/link/markdown sản phẩm, **tự động thực thi liền mạch cả 5 bước trong một lượt mà KHÔNG chờ nhắc từng bước**:
-1. **Cấp mã local `#NNN` & tạo sẵn toàn bộ cây thư mục:** Kiểm tra `products/` để lấy số thứ tự tiếp theo và tạo ngay `products/#NNN_<slug>/` kèm đủ **5 thư mục con**: `ref/`, `keyframes/`, `clips/`, `voice/`, `output/`.
+Ngay khi người dùng cung cấp thông tin/link/markdown sản phẩm, **tự động thực thi liền mạch từ Bước 0 đến Bước 5 trong một lượt mà KHÔNG chờ nhắc từng bước**:
+0. **Kiểm tra sản phẩm trùng BẮT BUỘC (`Duplicate Product Gate`):** Trước khi cấp `#NNN` mới, quét toàn bộ thư mục con trong `products/` và đọc `product_info.md` (nếu có) để đối chiếu theo 3 tiêu chí:
+   - **Link / ID listing** (khớp URL hoặc mã sản phẩm TikTok Shop/Shopee, bỏ qua query string tracking).
+   - **Tên thương hiệu + mã model** (chuẩn hóa chữ thường, không dấu).
+   - **Slug thư mục** (`products/#NNN_<slug>/`).
+   - Nếu phát hiện **trùng** hoặc **nghi ngờ cao** (cùng model/hình dáng), **DỪNG cấp mã mới**, báo rõ mã `#NNN` cũ, tên sản phẩm, trạng thái hiện có (`keyframes/`, `clips/`, `output/final_*.mp4`) và hỏi người dùng chọn: **dùng lại/bỏ qua** hay **tạo bản mới** (ví dụ thêm góc quay khác).
+1. **Cấp mã local `#NNN` & tạo sẵn toàn bộ cây thư mục:** Chỉ chạy sau khi qua Bước 0 (`không trùng` hoặc người dùng xác nhận làm bản mới). Kiểm tra `products/` để lấy số thứ tự tiếp theo và tạo ngay `products/#NNN_<slug>/` kèm đủ **5 thư mục con**: `ref/`, `keyframes/`, `clips/`, `voice/`, `output/`.
 2. **Tải & soi ảnh gốc:** Tự tải toàn bộ ảnh sản phẩm thật (bỏ ảnh trùng & sản phẩm gợi ý khác) về `products/#NNN_<slug>/ref/`, xem trực tiếp ảnh để khóa đúng hình dáng, màu sắc, chi tiết vật lý vào `Product Lock`.
 3. **Sinh & lưu keyframe `9:16`:** Dùng ảnh thật trong `ref/` làm tham chiếu sinh keyframe Scene 1, sau đó dùng Scene 1 làm anchor để sinh các keyframe tiếp theo (`Scene 2..N`) giữ nhất quán mặt, tóc, phụ kiện, bối cảnh và sản phẩm; lưu toàn bộ vào `products/#NNN_<slug>/keyframes/`. Ưu tiên góc **B-roll / tay thao tác / góc nghiêng / cười nhẹ không nói** và áp dụng quy tắc **Start–End KF**:
    - **Tier 1** (chuyển động nhỏ, giữ nguyên trạng thái): chỉ sinh **1 Start KF** (`kf_0X_sceneX.png`).
