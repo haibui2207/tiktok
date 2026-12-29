@@ -1,7 +1,7 @@
 ---
 name: tiktok
 description: Skill chuyên viết prompt tạo video AI bán hàng (e-commerce) tối ưu cho Veo 3 / Veo 2 tại thị trường Việt Nam (TikTok Shop VN, Shopee Video, Reels), mặc định chế độ Voiceover / B-roll (không mấp máy môi, không lệch lip-sync) kèm gói sinh voice riêng nhất quán từng scene. Chỉ xuất prompt & cấu hình/kịch bản voice, không tự render video.
-version: 2.9.2
+version: 2.9.3
 ---
 
 # Veo 3 E-Commerce Prompt Skill (Thị trường Việt Nam)
@@ -142,7 +142,7 @@ Ngay khi người dùng cung cấp thông tin/link/markdown sản phẩm, **tự
 3. **Sinh & lưu keyframe `9:16`:** Dùng ảnh thật trong `ref/` làm tham chiếu sinh keyframe Scene 1, sau đó dùng Scene 1 làm anchor để sinh các keyframe tiếp theo (`Scene 2..N`) giữ nhất quán mặt, tóc, phụ kiện, bối cảnh và sản phẩm; lưu toàn bộ vào `products/#NNN_<slug>/keyframes/`. Ưu tiên góc **B-roll / tay thao tác / góc nghiêng / cười nhẹ không nói** và áp dụng quy tắc **Start–End KF**:
    - **Tier 1** (chuyển động nhỏ, giữ nguyên trạng thái): chỉ sinh **1 Start KF** (`kf_0X_sceneX.png`).
    - **Tier 2** (có thay đổi trạng thái rõ ràng như đổi màu ánh sáng, bật/tắt, chạm nút, nhấn vòi): **bắt buộc sinh cặp Start–End KF** (`kf_0X_sceneX_start.png` và `kf_0X_sceneX_end.png`).
-4. **Tự kiểm tra chéo KF ↔ Prompt & lưu file:** Soát trực tiếp từng keyframe vừa sinh so với prompt (tay trái/phải đang thao tác, tư thế ở `0s` khớp Start KF, số lượng chi tiết vật lý trên sản phẩm, miệng nhân vật khép hờ tự nhiên), chỉnh prompt nếu lệch, rồi ghi `prompts.md` và `voice_manifest.json` (khóa `profile_id: "Zephyr"`, `accent: "Southern Vietnamese"`, `mode: "voiceover_broll"`).
+4. **Chạy 3 Cổng QA Keyframe & Prompt BẮT BUỘC (`QA 1 → QA 2 → QA 3`, xem Mục 7.3) & lưu file:** Phải đạt `PASS` cả **QA 1** (soi nhân vật & tổng quát), **QA 2** (soi kỹ sản phẩm đối chiếu `ref/`) và **QA 3** (kiểm tra chéo KF ↔ Prompts ↔ `voice_manifest.json`) trước khi chốt `prompts.md` và `voice_manifest.json` (khóa `profile_id: "Zephyr"`, `accent: "Southern Vietnamese"`, `mode: "voiceover_broll"`). **Mỗi khi sửa bất kỳ keyframe hoặc prompt nào, BẮT BUỘC chạy lại QA tương ứng (và luôn chạy lại QA 3).**
 5. **TỰ ĐỘNG show trọn bộ KF + Prompt lên chat (Bắt buộc):** Sau khi lưu xong, **luôn nhúng trực tiếp toàn bộ keyframe** (gồm cả `Start KF` và `End KF` với cảnh Tier 2) kèm **code block prompt Veo 3 đầy đủ của từng scene** ngay trong khung chat (không tóm tắt, không chỉ gửi link file) cùng đường dẫn tới `prompts.md`, `voice_manifest.json` và `keyframes/`.
 
 ---
@@ -186,23 +186,43 @@ Mỗi lần chạy dự án `#NNN` mới, **bắt buộc khép kín 4 bước t�
      6. `[6. SECOND-BY-SECOND CHOREOGRAPHY (0.0s–8.0s)]` (chia đúng 3 mốc `- 0.0s–2.6s:`, `- 2.6s–5.6s:`, `- 5.6s–8.0s:` kèm vector nối cảnh).
      7. `[7. AUDIO / AMBIENT SFX ONLY]` (chỉ âm môi trường/SFX nhẹ; cấm thoại/nhạc nền trong Veo).
      8. `[8. POSITIVE-FIRST DEFECT GUARD]` (câu khẳng định trạng thái sạch, không liệt kê chuỗi phủ định dài).
-3. **Cổng QA quét clip gốc BẮT BUỘC trước khi ghép (`Pre-Merge Raw Clip QA Gate — 4 fps`):**
-   - **CẤM chạy `render_fast16s.py` ghép video khi chưa quét xong từng file trong `clips/` (`1.mp4`, `2.mp4`…).**
-   - Với mỗi clip `8s`, trích **2 lưới `4 fps`** (`0–4s` và `4–8s`, mỗi lưới `tile=4x4`, `scale=360:640`, `-update 1`) rồi **mở xem trực tiếp từng lưới**:
-     - `ffmpeg -y -ss 0 -t 4 -i clips/N.mp4 -vf "fps=4,scale=360:640,tile=4x4" -frames:v 1 -update 1 /tmp/NNN_cN_h1.png`
-     - `ffmpeg -y -ss 4 -t 4 -i clips/N.mp4 -vf "fps=4,scale=360:640,tile=4x4" -frames:v 1 -update 1 /tmp/NNN_cN_h2.png`
-   - **Checklist bắt buộc (chỉ cần dính 1 lỗi → `FAIL`, DỪNG ghép, sửa prompt & báo gen lại đúng clip đó):**
-     1. *Vật lý & bản lề:* nắp/phụ kiện **không** tự bật/đóng khi tay không chạm, không biến mất, không hóa đục/đổi màu.
-     2. *Khớp hành động:* tay chạm/bấm đúng bộ phận và phản ứng vật lý hợp lý (không ấn vào mà đứng đơ vô lý khi thoại nói mở/bật).
-     3. *Bàn tay & giải phẫu:* đủ 5 ngón, không dính ngón, không xuyên thấu sản phẩm.
-     4. *Đuôi clip (`7–8s`):* không chồng mờ (`double-exposure`), không cross-dissolve hay cut cảnh lạ.
-     5. *Watermark / chữ lạ:* ghi nhận rõ nếu còn logo/watermark hoặc text lỗi AI.
-   - **Chỉ khi cả `1.mp4` và `2.mp4` đều `PASS` mới được chạy ghép video.**
-4. **Sau khi xuất video (`Post-Render Visual QA & Audio Check`):**
-   - Trích ít nhất **3 frame thật** (Cảnh 1, điểm nối `xfade`, Cảnh 2) từ `output/final_fast16s.mp4` và kiểm tra trực tiếp bằng mắt (màu sắc, điểm nối sạch, không lỗi AI, chữ overlay nếu có).
-   - Đo `ffprobe` (`1080×1920`, `30fps`, `h264`, `aac 48kHz`) và `ebur128` (`I ≈ -14 LUFS`, `LRA` gọn).
-   - Mặc định ưu tiên tận dụng **trọn vẹn `2 × 8.0s = ~15.85s`** (`xfade=smoothright:0.15s:offset=7.85`) kèm giọng đọc **`Zephyr` (`vi-VN`, ~66–72 từ, `active_audio 95–100%`)** — chỉ cắt ngắn về ~10s khi sản phẩm thực sự cần loop siêu ngắn.
-5. **Ghi nhận bài học (`Post-Mortem Log`):** Ngay khi phát hiện bất kỳ lỗi mới nào (từ Veo, keyframe, TTS hoặc FFmpeg) hoặc tìm được cải tiến tốt hơn, **tự động ghi thêm 1 dòng vào `lessons_learned.md`** (Ngày | Dự án | Lỗi phát hiện | Nguyên nhân gốc | Quy tắc phòng tránh mới) và đồng bộ lại vào `SKILL.md` nếu là quy tắc dùng chung.
+3. **Hệ thống 5 Cổng QA Bắt Buộc (`5-Gate QA System — PASS/FAIL cứng`):**
+   Chỉ cần dính **1 lỗi** ở bất kỳ cổng nào → đánh **`FAIL`**, **DỪNG bước tiếp theo**, sửa/sinh lại đúng phần lỗi rồi kiểm tra lại từ đầu cổng đó.
+   - **QA 1 — Check KF: Soi Nhân Vật & Tổng Quát (mọi ảnh `keyframes/*.png`):**
+     1. *Khung hình tràn viền:* chuẩn dọc **`9:16`** full-bleed, không viền đen, không khung phim giả, không méo tỷ lệ.
+     2. *Nhân vật & giải phẫu:* khuôn mặt tự nhiên (không da sáp/beauty filter), tóc & trang phục nhất quán trong cùng mã `#NNN`, bàn tay chuẩn **5 ngón**, không dính/biến dạng ngón, không chi thừa.
+     3. *Biểu cảm Voiceover / B-roll:* miệng khép hờ hoặc cười nhẹ tự nhiên (**không** há miệng nói trực tiếp trước camera).
+     4. *Bối cảnh Việt Nam & Anti-Clone Rule:* ánh sáng đời thật, sạch gọn, **không** trùng nhân vật/outfit/bối cảnh với các mã liền kề; `1.png` và `2.png` đổi hẳn góc máy, khoảng cách & bối cảnh.
+     5. *Chữ / Watermark:* không có chữ lỗi AI, logo lạ hay watermark.
+   - **QA 2 — Check KF: Soi Kỹ Sản Phẩm (đối chiếu trực tiếp từng `keyframes/*.png` với ảnh thật trong `ref/`):**
+     1. *Đúng hình dáng & phân loại:* phom dáng, màu sắc, họa tiết/logo, chất liệu (nhám/bóng/vải/kim loại) khớp **1-1** với ảnh thật trong `ref/`.
+     2. *Đúng số lượng chi tiết vật lý:* đếm kỹ số chân tripod, số cổng sạc, số nút bấm, số đèn LED, khớp gập/bản lề, vị trí dây/phụ kiện.
+     3. *Tỷ lệ thực tế:* kích thước sản phẩm so với bàn tay người Việt & vật dụng xung quanh chuẩn thực tế (không bị phóng to/thu nhỏ dị thường).
+     4. *Trạng thái vật lý an toàn:* bản lề/nắp/chân đang ở trạng thái ổn định rõ ràng (đóng hẳn hoặc mở hẳn, **không** lơ lửng nửa vời khó cho Veo).
+     5. *Góc nhìn rõ nét:* sản phẩm không bị tay/đồ vật che khuất các chi tiết bán hàng chính.
+   - **QA 3 — Kiểm Tra Chéo KF ↔ Prompts (`prompts.md` & `voice_manifest.json`):**
+     1. *Khớp 1-1 KF ↔ Prompt:* tay trái/phải thao tác, tư thế ở `0.0s`, màu/số chi tiết sản phẩm, góc máy & bối cảnh trong prompt khớp tuyệt đối với ảnh Start KF tương ứng.
+     2. *Đúng cấu trúc 8 khối `#009`:* đủ tiêu đề `[1.]`–`[8.]`, mô tả khẳng định, không hardcode giá tiền/số đo cứng/mã `#NNN`/từ cấm, 2 clip dùng 2 hướng chuyển động máy khác nhau.
+     3. *Khớp hành động ↔ thoại:* hành động trong 3 mốc `0.0–2.6s`, `2.6–5.6s`, `5.6–8.0s` khớp tự nhiên với lời thoại `D01`/`D02` (`Zephyr`, miền Nam, `~33–36 từ/cảnh`).
+     4. *Quy tắc BẮT BUỘC CHẠY LẠI (`Re-Run Mandate`):* **Mỗi khi sửa/sinh lại bất kỳ keyframe hoặc prompt nào, kết quả `PASS` cũ lập tức hết hiệu lực — BẮT BUỘC chạy lại QA ngay** (đổi KF → chạy lại **QA 1 + QA 2 + QA 3**; đổi prompt → chạy lại **QA 3**). Cấm bỏ qua QA để đi tiếp sang gen Veo/render.
+   - **QA 4 — Soi Folder `clips/` Trước Khi Render (`Pre-Merge Raw Clip QA Gate — 4 fps`):**
+     - **CẤM chạy `render_fast16s.py` ghép video khi chưa quét xong toàn bộ file trong `clips/` (`1.mp4`, `2.mp4`…).**
+     - Với mỗi clip `8s`, trích **2 lưới `4 fps`** (`0–4s` và `4–8s`, mỗi lưới `tile=4x4`, `scale=360:640`, `-update 1`) rồi **mở xem trực tiếp từng lưới**:
+       - `ffmpeg -y -ss 0 -t 4 -i clips/N.mp4 -vf "fps=4,scale=360:640,tile=4x4" -frames:v 1 -update 1 /tmp/NNN_cN_h1.png`
+       - `ffmpeg -y -ss 4 -t 4 -i clips/N.mp4 -vf "fps=4,scale=360:640,tile=4x4" -frames:v 1 -update 1 /tmp/NNN_cN_h2.png`
+     - **Checklist bắt buộc:**
+       1. *Vật lý & bản lề:* nắp/phụ kiện **không** tự bật/đóng khi tay không chạm, không biến mất, không hóa đục/đổi màu.
+       2. *Khớp hành động:* tay chạm/bấm đúng bộ phận và phản ứng vật lý hợp lý (không ấn vào mà đứng đơ vô lý khi thoại nói mở/bật).
+       3. *Bàn tay & giải phẫu:* đủ 5 ngón, không dính ngón, không xuyên thấu sản phẩm.
+       4. *Đuôi clip (`7–8s`):* không chồng mờ (`double-exposure`), không cross-dissolve hay cut cảnh lạ.
+       5. *Watermark / chữ lạ:* ghi nhận rõ nếu còn logo/watermark hoặc text lỗi AI.
+     - **Chỉ khi cả `1.mp4` và `2.mp4` đều `PASS` mới được chạy ghép video.**
+   - **QA 5 — Soi `output/` Thành Phẩm (`Post-Render Output QA`):**
+     - **Ảnh bìa `output/THUMB_1080x1920.png`:** đúng `1080×1920`, mở xem trực tiếp kiểm tra chữ nằm gọn trong **Triple Safe-Zone (`y=820..1180`)**, dấu tiếng Việt sạch (`Arial Bold`), **không** dính mã `#NNN`, **không** đè mặt/sản phẩm chính.
+     - **Video `output/final_fast16s.mp4`:** trích ít nhất **4 frame thật** (frame cover `0.2s`, Cảnh 1, điểm nối `xfade`, Cảnh 2) và kiểm tra trực tiếp bằng mắt (màu sắc, điểm nối sạch, không lỗi AI, chữ overlay đúng).
+     - **Kỹ thuật & âm thanh:** đo `ffprobe` (`1080×1920`, `30fps`, `h264`, `aac 48kHz`), `ebur128` (`I ≈ -14 LUFS`, `LRA` gọn), và xác nhận lời đọc **`Zephyr` (`vi-VN`, ~66–72 từ, `active_audio 95–100%`)** đồng bộ mở đầu `adelay=450|450` sau `0.45s` cover. Mặc định giữ trọn **`2 × 8.0s = ~15.85s`** (`xfade=smoothright:0.15s:offset=7.85`) — chỉ cắt ngắn về ~10s khi sản phẩm thực sự cần loop siêu ngắn.
+     - **Dọn rác & bàn giao:** kiểm tra không sót file tạm (`_cover.mp4`, `_body.mp4`, `_concat.txt`, `/tmp/*_qc_*.png`) và đủ bộ file giữ lại.
+4. **Ghi nhận bài học (`Post-Mortem Log`):** Ngay khi phát hiện bất kỳ lỗi mới nào (từ Veo, keyframe, TTS hoặc FFmpeg) hoặc tìm được cải tiến tốt hơn, **tự động ghi thêm 1 dòng vào `lessons_learned.md`** (Ngày | Dự án | Lỗi phát hiện | Nguyên nhân gốc | Quy tắc phòng tránh mới) và đồng bộ lại vào `SKILL.md` nếu là quy tắc dùng chung.
 
 ---
 
@@ -247,8 +267,8 @@ Mỗi dự án `#NNN` **bắt buộc tạo ảnh bìa chuẩn `1080×1920`** lư
 
 Mỗi dự án `#NNN` tự động dọn sạch theo **2 mốc**:
 
-1. **Mốc 1 — Sau khi tạo & duyệt xong `keyframes/` + `output/THUMB_1080x1920.png`:**
-   - **Xóa toàn bộ ảnh gốc sản phẩm trong `ref/`** (`*.webp`, `*.png`, `*.jpg`, `*.jpeg`), giữ thư mục `ref/` trống cho gọn (vì từ bước render Veo/Flow chỉ cần `keyframes/`).
+1. **Mốc 1 — Sau khi `QA 1 + QA 2 + QA 3` đều `PASS` và tạo/duyệt xong `keyframes/` + `output/THUMB_1080x1920.png`:**
+   - **Xóa toàn bộ ảnh gốc sản phẩm trong `ref/`** (`*.webp`, `*.png`, `*.jpg`, `*.jpeg`), giữ thư mục `ref/` trống cho gọn (vì từ bước render Veo/Flow chỉ cần `keyframes/`). *(Tuyệt đối không xóa `ref/` trước khi **QA 2** đạt `PASS`.)*
 2. **Mốc 2 — Sau khi ghép & QA xong `output/final_*.mp4`:**
    - **Xóa toàn bộ file tạm và bản nháp cũ đã bị thay thế:** `_cover.mp4`, `_body.mp4`, `_kt_overlay.png`, `_concat.txt`, các file voice/script bản cũ (ví dụ bản 10s khi đã chốt bản 16s), và ảnh QA trích xuất tạm trong `/tmp/*_qc_*.png`.
 3. **Danh sách giữ lại cố định (KHÔNG xóa):**
