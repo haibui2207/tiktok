@@ -1,7 +1,7 @@
 ---
 name: tiktok
 description: Skill chuyên viết prompt tạo video AI bán hàng (e-commerce) tối ưu cho Veo 3 / Veo 2 tại thị trường Việt Nam (TikTok Shop VN, Shopee Video, Reels), mặc định chế độ Voiceover / B-roll (không mấp máy môi, không lệch lip-sync) kèm gói sinh voice riêng nhất quán từng scene. Chỉ xuất prompt & cấu hình/kịch bản voice, không tự render video.
-version: 2.9.28
+version: 2.9.29
 ---
 
 # Veo 3 E-Commerce Prompt Skill (Thị trường Việt Nam)
@@ -191,6 +191,12 @@ Ngay khi người dùng cung cấp thông tin/link/markdown sản phẩm, **tự
         ```
      4. **Mở Terminal vào dự án** (chỉ gõ 1 lần đầu): `cd ~/Desktop/tiktok-v2`
      5. **Chạy script riêng của mã đó:** `./scripts/save_ref_<NNN>.sh` (tự lưu thành `ref_01.webp`, `ref_02.webp`... vào `products/#NNN_<slug>/ref/`). Sau đó lặp lại Bước 1 → 3 → 5 cho mã tiếp theo.
+2.5. **Mô phỏng Cách Vận Hành Sản Phẩm (`Product Operation Simulation Gate` — BẮT BUỘC sau khi tải `ref/`, TRƯỚC khi tạo Keyframe & Prompt):**
+   - **Trước khi gọi `image_gen` hay viết `prompts.md`**, BẮT BUỘC đối chiếu toàn bộ ảnh hướng dẫn/chi tiết trong `ref/` + `product_info.md` (và tra cứu thêm nếu listing chưa rõ thao tác thật) để **mô phỏng ngắn cách vận hành thực tế** và ghi thẳng mục `Mô phỏng vận hành sản phẩm` vào `prompts.md` gồm **4 thông số vật lý**:
+     1. **Bộ phận tiếp xúc / làm việc chính (`Active Contact Surface`):** mặt/đầu/lưỡi nào trực tiếp chạm da, đồ vật, thực phẩm hoặc mặt sàn (vd: RQ-222 áp **phẳng 2 vòng lưỡi bạc trên đỉnh máy** vuông góc trực tiếp dưới hàm/cằm — cấm nghiêng máy khoe lưỡi khiến hông máy cọ vào da).
+     2. **Góc nghiêng keyframe phù hợp (`Optimal Keyframe Angle`):** chọn góc máy (`3/4`, ngang vai, hơi nghiêng từ dưới/trên…) giúp thấy rõ sản phẩm đang vận hành đúng công năng mà vẫn giữ tỷ lệ thật (ưu tiên đúng vận hành trước; **không** bẻ lệch bộ phận làm việc ra camera chỉ để khoe logo/màn hình).
+     3. **Vị trí cầm nắm & kích hoạt (`Grip & Trigger Position`):** cầm phần thân nào, công tắc/dải trượt/nút cơ nằm mặt nào, tay không che mất đèn báo hoặc chi tiết nhận diện.
+     4. **Đường chuyển động khớp vận hành (`Matched Motion Vector`):** khi hoạt động thật sản phẩm di chuyển theo quỹ đạo nào (áp phẳng lướt chậm, đẩy thẳng, xoay tròn nhẹ, đặt cố định…) để viết thẳng vào `[6. SECOND-BY-SECOND CHOREOGRAPHY]` của Veo.
 3. **Sinh & lưu keyframe `9:16` (`Clean Single-State Ref Lock` — chống AI tự chế/lai tạp):**
    - **CẤM đưa nguyên tấm ảnh poster/collage chứa nhiều góc (mở + gấp + có đèn + không đèn + nhiều chữ) vào `image_references` để sinh keyframe.** Trước khi gọi `image_gen:generate_image`, **BẮT BUỘC** chọn đúng **1–2 ảnh `ref/` khớp đúng trạng thái cần vẽ** (ví dụ `keyframes/1.png` = trạng thái mở đứng sàn thì chỉ dùng ảnh `ref/` góc mở; `keyframes/2.png` = trạng thái gấp gọn trên bàn thì chỉ dùng ảnh `ref/` góc gấp gọn). Nếu ảnh `ref/` là poster/infographic nhiều góc, **phải crop sát riêng đúng sản phẩm cần vẽ** (lưu tạm để truyền vào `image_references`, sau đó xóa ở Mốc 2) để AI không trộn góc mở với góc gấp hay nhân đôi phụ kiện.
    - **CẤM trộn chéo biến thể/màu/trạng thái** vào cùng 1 keyframe (không ghép phụ kiện của bản khác, không chế thêm khe/hốc/nút mà ảnh gốc không có).
@@ -322,8 +328,8 @@ Mỗi lần chạy dự án `#NNN` mới, **bắt buộc khép kín 4 bước t�
 4. **Ghi nhận bài học & Chống Biến Chất (`Post-Mortem Log` + `Anti-Over-Lock Guard` — mới `v2.9.17`):** Ngay khi phát hiện bất kỳ lỗi mới nào (từ Veo, keyframe, TTS hoặc FFmpeg) hoặc tìm được cải tiến tốt hơn, **tự động ghi thêm 1 dòng vào `lessons_learned.md`** và đồng bộ lại vào `SKILL.md` nếu là quy tắc dùng chung.
    - **CẤM vá lỗi bằng cách "đóng băng chuyển động" (`Anti-Over-Lock Guard`):** Khi xử lý lỗi AI (bản lề tự mở, LED giả bịa thêm, LCD nhảy số, xé khung…), **CHỈ khóa đúng bộ phận/từ khóa gây lỗi đó** (ví dụ bỏ cụm *LED illuminates* / tránh quay cận mặt số đang xoay nhanh) hoặc **đổi sang tư thế sử dụng an toàn hơn**. **TUYỆT ĐỐI KHÔNG** tước bỏ hành động công năng thật của nhân vật hay biến video về ảnh tĩnh đứng giơ sản phẩm ngang ngực.
    - **Câu hỏi tự kiểm tra bắt buộc trước khi chốt bản sửa:** *"Bản sửa này còn sống động và đúng công năng thật ngang `#009` / `#057` không, hay đã bị siết thành cảnh đơ cứng?"* Nếu bị siết → **bắt buộc thiết kế lại hành động thay thế an toàn hơn**.
-   - **Khóa bất biến quy tắc & phiên bản (`Version & Rule Immutability Guard` — `v2.9.28`):**
-     - **Phiên bản `v2.9.28` và toàn bộ quy tắc gốc hiện tại là BẤT BIẾN.**
+   - **Khóa bất biến quy tắc & phiên bản (`Version & Rule Immutability Guard` — `v2.9.29`):**
+     - **Phiên bản `v2.9.29` và toàn bộ quy tắc gốc hiện tại là BẤT BIẾN. Agent KHÔNG THỂ tự update nếu không được người dùng cho phép rõ ràng.**
      - **CẤM** tự ý sửa, xóa, rút gọn, ghi đè quy tắc gốc hoặc tự nâng số `version` trong `SKILL.md` khi chưa được phép.
      - Chỉ được cập nhật khi **(a) người dùng chủ động ra lệnh học cải thiện**, HOẶC **(b) đã hỏi ý kiến trước và được người dùng đồng ý rõ ràng** (mọi nội dung học mới mặc định theo nguyên tắc **`ADDITIVE-ONLY`**: chỉ bổ sung tùy chọn/mẫu mới, tuyệt đối không phá hỏng quy tắc hiện hành).
 
