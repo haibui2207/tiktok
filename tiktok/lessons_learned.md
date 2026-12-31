@@ -325,3 +325,10 @@
 - **Quy tắc bổ sung đã thêm vào `SKILL.md` (Bước 2.5 — `ADDITIVE-ONLY`):**
   1. Trước khi sinh keyframe & viết `prompts.md`, bắt buộc đối chiếu `ref/` + `product_info.md` để khóa rõ **4 thông số vật lý**: (1) **bộ phận tiếp xúc chính**, (2) **góc cầm & hướng sản phẩm**, (3) **vị trí công tắc/điều khiển**, (4) **biên độ chuyển động đúng công năng**.
   2. Khi góc khoe logo/màn hình xung đột với góc dùng đúng công năng, **ưu tiên tuyệt đối góc dùng đúng công năng thực tế** (không xoay lệch bộ phận làm việc ra camera).
+
+## 41. `#065_may_hut_sua_shezi_k9` — Thiên kiến xác nhận làm lọt `QA 2.6` (KF1 vẽ 1 máy quá khổ, KF2 vẽ 2 máy nhỏ) (`SKILL.md v2.9.30`, 31/12/2026)
+- **Lỗi thực tế do người dùng phát hiện:** `keyframes/1.png` bản v1 vẽ **1 máy `SHEZI K9` quá khổ** (to ngang cốc sứ), trong khi `keyframes/2.png` vẽ **2 máy nhỏ gọn** cỡ lòng bàn tay đúng `ref_01.webp`, nhưng bảng QA trước lại tự chấm `PASS` cho `QA 2.6`.
+- **Nguyên nhân gốc:** Chỉ soi rời từng ảnh `KF1` và `KF2` (thấy đúng logo, nút xám, đủ 5 ngón tay) rồi suy diễn `PASS` mà **không ghép side-by-side (`ref/` | `KF1` | `KF2`)** để đếm số lượng và đo chéo tỷ lệ với vật chuẩn xung quanh.
+- **Quy tắc khóa cứng đã cập nhật vào `SKILL.md v2.9.30` (`QA 2.6`):**
+  1. **CẤM thiên kiến xác nhận — mọi thứ phải chính xác 100%:** bắt buộc ghép **1 ảnh so sánh ngang duy nhất (`ref/` sạch | `KF1` | `KF2`...)** bằng Python và mở xem trực tiếp trước khi kết luận `QA 2.6`.
+  2. **Checklist bắt buộc ghi ra bảng QA trước khi chấm `PASS`:** (i) đếm số lượng sản phẩm/phụ kiện ở từng KF (`KF1 = N`, `KF2 = N`), (ii) nêu rõ vật chuẩn đo tỷ lệ (bàn tay, cốc sứ, bình sữa, hộp đựng...). Lệch dù chỉ 1 chi tiết → **`AUTO FAIL` ngay**, dựng lại ảnh và ghép lại ảnh side-by-side mới để soi lại từ đầu.
